@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysVisualizationProjectTourMapper">
+    
+    <resultMap type="SysVisualizationProjectTour" id="SysVisualizationProjectTourResult">
+        <result property="id"    column="id"    />
+        <result property="projectId"    column="project_id"    />
+        <result property="tourName"    column="tour_name"    />
+        <result property="remark"    column="remark"    />
+        <result property="tourState"    column="tour_state"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="orderNo"    column="order_no"    />
+    </resultMap>
+
+    <sql id="selectSysVisualizationProjectTourVo">
+        select id, project_id, tour_name, remark, tour_state, create_by, create_time, update_by, update_time, order_no from sys_visualization_project_tour
+    </sql>
+
+    <select id="selectSysVisualizationProjectTourList" parameterType="SysVisualizationProjectTour" resultMap="SysVisualizationProjectTourResult">
+        <include refid="selectSysVisualizationProjectTourVo"/>
+        <where>  
+            <if test="projectId != null "> and project_id = #{projectId}</if>
+            <if test="tourName != null  and tourName != ''"> and tour_name like concat('%', #{tourName}, '%')</if>
+            <if test="tourState != null "> and tour_state = #{tourState}</if>
+            <if test="orderNo != null "> and order_no = #{orderNo}</if>
+        </where>
+        order by order_no
+    </select>
+    
+    <select id="selectSysVisualizationProjectTourByUI" parameterType="SysVisualizationProjectTour" resultMap="SysVisualizationProjectTourResult">
+        <include refid="selectSysVisualizationProjectTourVo"/>
+        where project_id = #{projectId} and  tour_name = #{tourName}
+    </select>
+    <select id="selectSysVisualizationProjectTourById" parameterType="SysVisualizationProjectTour" resultMap="SysVisualizationProjectTourResult">
+        <include refid="selectSysVisualizationProjectTourVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSysVisualizationProjectTour" parameterType="SysVisualizationProjectTour" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_visualization_project_tour
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">project_id,</if>
+            <if test="tourName != null and tourName != ''">tour_name,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="tourState != null">tour_state,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="orderNo != null">order_no,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="projectId != null">#{projectId},</if>
+            <if test="tourName != null and tourName != ''">#{tourName},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="tourState != null">#{tourState},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="orderNo != null">#{orderNo},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysVisualizationProjectTour" parameterType="SysVisualizationProjectTour">
+        update sys_visualization_project_tour
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="tourName != null and tourName != ''">tour_name = #{tourName},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="tourState != null">tour_state = #{tourState},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="orderNo != null">order_no = #{orderNo},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysVisualizationProjectTourById" parameterType="Long">
+        delete from sys_visualization_project_tour where id = #{id}
+    </delete>
+
+    <delete id="deleteSysVisualizationProjectTourByIds" parameterType="String">
+        delete from sys_visualization_project_tour where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

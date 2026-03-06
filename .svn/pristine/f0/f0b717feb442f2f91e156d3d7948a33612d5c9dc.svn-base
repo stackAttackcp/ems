@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysVisualizationSceneMapper">
+
+    <resultMap type="SysVisualizationScene" id="SysVisualizationSceneResult">
+        <result property="sceneId"    column="scene_id"    />
+        <result property="topSceneId"    column="top_scene_id"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="projectId"    column="project_id"    />
+        <result property="sceneName"    column="scene_name"    />
+        <result property="sceneState"    column="scene_state"    />
+        <result property="sceneTypeId"    column="scene_type_id"    />
+        <result property="uploadFileId"    column="upload_file_id"    />
+        <result property="initWidth"    column="init_width"    />
+        <result property="initHeight"    column="init_height"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="orderNo"    column="order_no"    />
+        <result property="bgImageFileId"    column="bg_image_file_id"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="uploadFileUrl"    column="upload_file_url"    />
+        <result property="configJson"    column="config_json"    />
+        <result property="originalFileName"    column="original_file_name"    />
+    </resultMap>
+
+    <sql id="selectSysVisualizationSceneVo">
+     select svs.scene_id, svs.top_scene_id,parent_id, svs.project_id, svs.scene_name, svs.scene_state, svs.scene_type_id, svs.upload_file_id, svs.init_width, svs.init_height, svs.create_by, svs.create_time, svs.update_by, svs.update_time, svs.remark, svs.order_no, svs.bg_image_file_id,svp.project_name,config_json,suf.file_url as upload_file_url,suf.original_file_name
+		from sys_visualization_scene svs LEFT JOIN sys_visualization_project svp on svs.project_id=svp.project_id LEFT JOIN sys_upload_file suf on svs.upload_file_id=suf.id
+ </sql>
+
+    <select id="selectSysVisualizationSceneList" parameterType="SysVisualizationScene" resultMap="SysVisualizationSceneResult">
+        <include refid="selectSysVisualizationSceneVo"/>
+        <where>
+            <if test="topSceneId != null "> and svs.top_scene_id = #{topSceneId}</if>
+            <if test="parentId != null "> and svs.parent_id = #{parentId}</if>
+            <if test="projectId != null "> and svs.project_id = #{projectId}</if>
+            <if test="sceneName != null  and sceneName != ''"> and svs.scene_name like concat('%', #{sceneName}, '%')</if>
+            <if test="sceneState != null "> and svs.scene_state = #{sceneState}</if>
+            <if test="sceneTypeId != null "> and svs.scene_type_id = #{sceneTypeId}</if>
+            <if test="orderNo != null "> and svs.order_no = #{orderNo}</if>
+            <if test="bgImageFileId != null "> and svs.bg_image_file_id = #{bgImageFileId}</if>
+            <if test="parentIdOrSceneId != null "> and (svs.parent_id = #{parentIdOrSceneId} or svs.scene_id= #{parentIdOrSceneId})</if>
+            <if test="topSceneIdOrSceneId != null "> and (svs.top_scene_id = #{topSceneIdOrSceneId} or svs.scene_id= #{topSceneIdOrSceneId})</if>
+        </where>
+        order by svs.order_no
+    </select>
+
+    <select id="selectSysVisualizationSceneBySceneId" parameterType="Long" resultMap="SysVisualizationSceneResult">
+        <include refid="selectSysVisualizationSceneVo"/>
+        where svs.scene_id = #{sceneId}
+    </select>
+    <select id="selectSysVisualizationSceneByUI" parameterType="SysVisualizationScene" resultMap="SysVisualizationSceneResult">
+        <include refid="selectSysVisualizationSceneVo"/>
+        where svs.project_id = #{projectId} and svs.scene_name= #{sceneName} and svs.top_scene_id=#{topSceneId}
+    </select>
+
+    <insert id="insertSysVisualizationScene" parameterType="SysVisualizationScene" useGeneratedKeys="true" keyProperty="sceneId">
+        insert into sys_visualization_scene
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="topSceneId != null">top_scene_id,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="projectId != null">project_id,</if>
+            <if test="sceneName != null and sceneName != ''">scene_name,</if>
+            <if test="sceneState != null">scene_state,</if>
+            <if test="sceneTypeId != null">scene_type_id,</if>
+            <if test="uploadFileId != null">upload_file_id,</if>
+            <if test="initWidth != null">init_width,</if>
+            <if test="initHeight != null">init_height,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="orderNo != null">order_no,</if>
+            <if test="bgImageFileId != null">bg_image_file_id,</if>
+            <if test="configJson != null">config_json,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="topSceneId != null">#{topSceneId},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="projectId != null">#{projectId},</if>
+            <if test="sceneName != null and sceneName != ''">#{sceneName},</if>
+            <if test="sceneState != null">#{sceneState},</if>
+            <if test="sceneTypeId != null">#{sceneTypeId},</if>
+            <if test="uploadFileId != null">#{uploadFileId},</if>
+            <if test="initWidth != null">#{initWidth},</if>
+            <if test="initHeight != null">#{initHeight},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="orderNo != null">#{orderNo},</if>
+            <if test="bgImageFileId != null">#{bgImageFileId},</if>
+            <if test="configJson != null">#{configJson},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSysVisualizationScene" parameterType="SysVisualizationScene">
+        update sys_visualization_scene
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="topSceneId != null">top_scene_id = #{topSceneId},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="projectId != null">project_id = #{projectId},</if>
+            <if test="sceneName != null and sceneName != ''">scene_name = #{sceneName},</if>
+            <if test="sceneState != null">scene_state = #{sceneState},</if>
+            <if test="sceneTypeId != null">scene_type_id = #{sceneTypeId},</if>
+            <if test="uploadFileId != null">upload_file_id = #{uploadFileId},</if>
+            <if test="initWidth != null">init_width = #{initWidth},</if>
+            <if test="initHeight != null">init_height = #{initHeight},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="orderNo != null">order_no = #{orderNo},</if>
+            <if test="bgImageFileId != null">bg_image_file_id = #{bgImageFileId},</if>
+            <if test="configJson != null">config_json = #{configJson},</if>
+        </trim>
+        where scene_id = #{sceneId}
+    </update>
+
+    <delete id="deleteSysVisualizationSceneBySceneId" parameterType="Long">
+        delete from sys_visualization_scene where scene_id = #{sceneId}
+    </delete>
+
+    <delete id="deleteSysVisualizationSceneBySceneIds" parameterType="String">
+        delete from sys_visualization_scene where scene_id in
+        <foreach item="sceneId" collection="array" open="(" separator="," close=")">
+            #{sceneId}
+        </foreach>
+    </delete>
+</mapper>

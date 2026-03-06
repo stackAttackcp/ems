@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsEnergyquotainfoMapper">
+    
+    <resultMap type="EmsEnergyquotainfo" id="EmsEnergyquotainfoResult">
+        <result property="id"    column="id"    />
+        <result property="calctorid"    column="calctorid"    />
+        <result property="producttypeid"    column="producttypeid"    />
+        <result property="energyid"    column="energyid"    />
+        <result property="energyusetypeid"    column="energyusetypeid"    />
+        <result property="quotavalue"    column="quotavalue"    />
+        <result property="state"    column="state"    />
+        <result property="energycoal"    column="energycoal"    />
+        <result property="unitid"    column="unitid"    />
+        <result property="calcmode"    column="calcmode"    />
+        <result property="calcratio"    column="calcratio"    />
+        <result property="alarmtype"    column="alarmtype"    />
+        <result property="alarmvalue2"    column="alarmvalue2"    />
+        <result property="alarmvalue1"    column="alarmvalue1"    />
+        <result property="deptName"    column="deptName"    />
+        <result property="energyname"    column="energyname"    />
+        <result property="energyusetype"    column="energyusetype"    />
+        <result property="unittype"    column="unittype"    />
+        <result property="producttype"    column="producttype"    />
+    </resultMap>
+
+    <sql id="selectEmsEnergyquotainfoVo">
+        select c.id, c.calctorid, c.producttypeid, c.energyid, c.energyusetypeid, c.quotavalue, c.state, c.energycoal, c.unitid, c.calcmode, c.calcratio, c.alarmtype, c.alarmvalue2, c.alarmvalue1,
+        em.dept_name as deptName,eeu.energyusetype,ee.energyname,eu.unittype,p.ProductTypeModel as producttype
+        from ems_energyquotainfo c
+         LEFT JOIN sys_dept em on em.dept_id=c.calctorid
+        LEFT JOIN ems_energy_usetype eeu on c.energyusetypeid=eeu.id
+        LEFT JOIN ems_energy ee on c.energyid=ee.id
+        LEFT JOIN ems_energy_unit eu on c.unitid=eu.id
+        LEFT JOIN v_producttypeinfo p on c.producttypeid=p.producttypeid
+    </sql>
+
+    <select id="selectEmsEnergyquotainfoList" parameterType="EmsEnergyquotainfo" resultMap="EmsEnergyquotainfoResult">
+        <include refid="selectEmsEnergyquotainfoVo"/>
+        <where>  
+            <if test="calctorid != null "> and c.calctorid = #{calctorid}</if>
+            <if test="energyid != null "> and c.energyid = #{energyid}</if>
+            <if test="energyusetypeid != null "> and c.energyusetypeid = #{energyusetypeid}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsEnergyquotainfoById" parameterType="Long" resultMap="EmsEnergyquotainfoResult">
+        <include refid="selectEmsEnergyquotainfoVo"/>
+        where c. id = #{id}
+    </select>
+
+    <insert id="insertEmsEnergyquotainfo" parameterType="EmsEnergyquotainfo" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_energyquotainfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="calctorid != null">calctorid,</if>
+            <if test="producttypeid != null">producttypeid,</if>
+            <if test="energyid != null">energyid,</if>
+            <if test="energyusetypeid != null">energyusetypeid,</if>
+            <if test="quotavalue != null">quotavalue,</if>
+            <if test="state != null">state,</if>
+            <if test="energycoal != null">energycoal,</if>
+            <if test="unitid != null">unitid,</if>
+            <if test="calcmode != null">calcmode,</if>
+            <if test="calcratio != null">calcratio,</if>
+            <if test="alarmtype != null">alarmtype,</if>
+            <if test="alarmvalue2 != null">alarmvalue2,</if>
+            <if test="alarmvalue1 != null">alarmvalue1,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="calctorid != null">#{calctorid},</if>
+            <if test="producttypeid != null">#{producttypeid},</if>
+            <if test="energyid != null">#{energyid},</if>
+            <if test="energyusetypeid != null">#{energyusetypeid},</if>
+            <if test="quotavalue != null">#{quotavalue},</if>
+            <if test="state != null">#{state},</if>
+            <if test="energycoal != null">#{energycoal},</if>
+            <if test="unitid != null">#{unitid},</if>
+            <if test="calcmode != null">#{calcmode},</if>
+            <if test="calcratio != null">#{calcratio},</if>
+            <if test="alarmtype != null">#{alarmtype},</if>
+            <if test="alarmvalue2 != null">#{alarmvalue2},</if>
+            <if test="alarmvalue1 != null">#{alarmvalue1},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsEnergyquotainfo" parameterType="EmsEnergyquotainfo">
+        update ems_energyquotainfo
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="calctorid != null">calctorid = #{calctorid},</if>
+            <if test="producttypeid != null">producttypeid = #{producttypeid},</if>
+            <if test="energyid != null">energyid = #{energyid},</if>
+            <if test="energyusetypeid != null">energyusetypeid = #{energyusetypeid},</if>
+            <if test="quotavalue != null">quotavalue = #{quotavalue},</if>
+            <if test="state != null">state = #{state},</if>
+            <if test="energycoal != null">energycoal = #{energycoal},</if>
+            <if test="unitid != null">unitid = #{unitid},</if>
+            <if test="calcmode != null">calcmode = #{calcmode},</if>
+            <if test="calcratio != null">calcratio = #{calcratio},</if>
+            <if test="alarmtype != null">alarmtype = #{alarmtype},</if>
+            <if test="alarmvalue2 != null">alarmvalue2 = #{alarmvalue2},</if>
+            <if test="alarmvalue1 != null">alarmvalue1 = #{alarmvalue1},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsEnergyquotainfoById" parameterType="Long">
+        delete from ems_energyquotainfo where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsEnergyquotainfoByIds" parameterType="String">
+        delete from ems_energyquotainfo where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

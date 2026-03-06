@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsDatatoscadaMapper">
+    
+    <resultMap type="EmsDatatoscada" id="EmsDatatoscadaResult">
+        <result property="id"    column="id"    />
+        <result property="sysTagId"    column="sys_tag_id"    />
+        <result property="stationKey"    column="station_key"    />
+        <result property="paraNo"    column="para_no"    />
+        <result property="longName"    column="long_name"    />
+        <result property="tagDesc"    column="tag_desc"    />
+        <result property="sourceTagState"    column="source_tag_state"    />
+    </resultMap>
+
+    <sql id="selectEmsDatatoscadaVo">
+        select ed.id, ed.sys_tag_id, ed.station_key, ed.para_no,st.long_name,st.tag_desc,st.source_tag_state from ems_datatoscada ed
+        left join sys_tag_info st on ed.sys_tag_id=st.id
+    </sql>
+
+    <select id="selectEmsDatatoscadaList" parameterType="EmsDatatoscada" resultMap="EmsDatatoscadaResult">
+        <include refid="selectEmsDatatoscadaVo"/>
+        <where>
+            <if test="longName != null  and longName != ''"> and st.long_name like concat('%', #{longName}, '%')</if>
+            <if test="tagDesc != null  and tagDesc != ''"> and st.tag_desc like concat('%', #{tagDesc}, '%')</if>
+            <if test="sourceTagState != null "> and st.source_tag_state = #{sourceTagState}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsDatatoscadaById" parameterType="Long" resultMap="EmsDatatoscadaResult">
+        <include refid="selectEmsDatatoscadaVo"/>
+        where ed.id = #{id}
+    </select>
+    <select id="getIdByTagId" resultType="java.lang.Integer" parameterType="Long" >
+        select id from sys_tag_info
+        <where>
+            <if test="tagid != null "> and tag_id = #{id}</if>
+        </where>
+    </select>
+
+    <insert id="insertEmsDatatoscada" parameterType="EmsDatatoscada">
+        insert into ems_datatoscada
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="sysTagId != null">sys_tag_id,</if>
+            <if test="stationKey != null">station_key,</if>
+            <if test="paraNo != null">para_no,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="sysTagId != null">#{sysTagId},</if>
+            <if test="stationKey != null">#{stationKey},</if>
+            <if test="paraNo != null">#{paraNo},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsDatatoscada" parameterType="EmsDatatoscada">
+        update ems_datatoscada
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="sysTagId != null">sys_tag_id = #{sysTagId},</if>
+            <if test="stationKey != null">station_key = #{stationKey},</if>
+            <if test="paraNo != null">para_no = #{paraNo},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsDatatoscadaById" parameterType="Long">
+        delete from ems_datatoscada where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsDatatoscadaByIds" parameterType="String">
+        delete from ems_datatoscada where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

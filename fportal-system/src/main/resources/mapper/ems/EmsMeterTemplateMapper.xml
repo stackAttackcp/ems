@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsMeterTemplateMapper">
+    
+    <resultMap type="EmsMeterTemplate" id="EmsMeterTemplateResult">
+        <result property="id"    column="id"    />
+        <result property="templateName"    column="template_name"    />
+        <result property="templateDesc"    column="template_desc"    />
+        <result property="useState"    column="use_state"    />
+        <result property="orderNo"    column="order_no"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectEmsMeterTemplateVo">
+        select id, template_name, template_desc, use_state, order_no, create_by, create_time, update_by, update_time from ems_meter_template
+    </sql>
+
+    <select id="selectEmsMeterTemplateList" parameterType="EmsMeterTemplate" resultMap="EmsMeterTemplateResult">
+        <include refid="selectEmsMeterTemplateVo"/>
+        <where>  
+            <if test="templateName != null  and templateName != ''"> and template_name like concat('%', #{templateName}, '%')</if>
+            <if test="templateDesc != null  and templateDesc != ''"> and template_desc like concat('%', #{templateDesc}, '%')</if>
+            <if test="useState != null "> and use_state = #{useState}</if>
+        </where>
+        order by order_no
+    </select>
+    
+    <select id="selectEmsMeterTemplateById" parameterType="Long" resultMap="EmsMeterTemplateResult">
+        <include refid="selectEmsMeterTemplateVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertEmsMeterTemplate" parameterType="EmsMeterTemplate" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_meter_template
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="templateName != null and templateName != ''">template_name,</if>
+            <if test="templateDesc != null and templateDesc != ''">template_desc,</if>
+            <if test="useState != null">use_state,</if>
+            <if test="orderNo != null">order_no,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="templateName != null and templateName != ''">#{templateName},</if>
+            <if test="templateDesc != null and templateDesc != ''">#{templateDesc},</if>
+            <if test="useState != null">#{useState},</if>
+            <if test="orderNo != null">#{orderNo},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsMeterTemplate" parameterType="EmsMeterTemplate">
+        update ems_meter_template
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="templateName != null and templateName != ''">template_name = #{templateName},</if>
+            <if test="templateDesc != null and templateDesc != ''">template_desc = #{templateDesc},</if>
+            <if test="useState != null">use_state = #{useState},</if>
+            <if test="orderNo != null">order_no = #{orderNo},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsMeterTemplateById" parameterType="Long">
+        delete from ems_meter_template where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsMeterTemplateByIds" parameterType="String">
+        delete from ems_meter_template where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsEnergyMapper">
+    
+    <resultMap type="EmsEnergy" id="EmsEnergyResult">
+        <result property="id"    column="id"    />
+        <result property="energyname"    column="energyname"    />
+        <result property="energytypeid"    column="energytypeid"    />
+        <result property="unitid"    column="unitid"    />
+        <result property="energycoal"    column="energycoal"    />
+        <result property="energycarbon"    column="energycarbon"    />
+        <result property="price"    column="price"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="energytype"    column="energytype"    />
+        <result property="unitname"    column="unitname"    />
+    </resultMap>
+
+    <sql id="selectEmsEnergyVo">
+        select ee.id, ee.energyname, ee.energytypeid, ee.unitid, ee.energycoal, ee.energycarbon, ee.price, ee.create_by, ee.create_time, ee.update_by, ee.update_time,et.energytype,eeu.unittype as unitname from ems_energy ee
+        left join ems_energy_type et on ee.energytypeid=et.id
+	    LEFT JOIN ems_energy_unit eeu on ee.unitid=eeu.id
+    </sql>
+
+    <select id="selectEmsEnergyList" parameterType="EmsEnergy" resultMap="EmsEnergyResult">
+        <include refid="selectEmsEnergyVo"/>
+        <where>  
+            <if test="energyname != null  and energyname != ''"> and ee.energyname like concat('%', #{energyname}, '%')</if>
+            <if test="id != null "> and ee.id = #{id}</if>
+            <if test="energytypeid != null "> and ee.energytypeid = #{energytypeid}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsEnergyById" parameterType="Long" resultMap="EmsEnergyResult">
+        <include refid="selectEmsEnergyVo"/>
+        where ee.id = #{id}
+    </select>
+
+    <insert id="insertEmsEnergy" parameterType="EmsEnergy">
+        insert into ems_energy
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="energyname != null and energyname != ''">energyname,</if>
+            <if test="energytypeid != null">energytypeid,</if>
+            <if test="unitid != null">unitid,</if>
+            <if test="energycoal != null">energycoal,</if>
+            <if test="energycarbon != null">energycarbon,</if>
+            <if test="price != null">price,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="energyname != null and energyname != ''">#{energyname},</if>
+            <if test="energytypeid != null">#{energytypeid},</if>
+            <if test="unitid != null">#{unitid},</if>
+            <if test="energycoal != null">#{energycoal},</if>
+            <if test="energycarbon != null">#{energycarbon},</if>
+            <if test="price != null">#{price},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsEnergy" parameterType="EmsEnergy">
+        update ems_energy
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="energyname != null and energyname != ''">energyname = #{energyname},</if>
+            <if test="energytypeid != null">energytypeid = #{energytypeid},</if>
+            <if test="unitid != null">unitid = #{unitid},</if>
+            <if test="energycoal != null">energycoal = #{energycoal},</if>
+            <if test="energycarbon != null">energycarbon = #{energycarbon},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsEnergyById" parameterType="Long">
+        delete from ems_energy where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsEnergyByIds" parameterType="String">
+        delete from ems_energy where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsMetersMapper">
+    
+    <resultMap type="EmsMeters" id="EmsMetersResult">
+        <result property="id"    column="id"    />
+        <result property="metername"    column="metername"    />
+        <result property="metertypeid"    column="metertypeid"    />
+        <result property="orgid"    column="orgid"    />
+        <result property="energyid"    column="energyid"    />
+        <result property="uniquecode"    column="uniquecode"    />
+        <result property="meterstate"    column="meterstate"    />
+        <result property="autoacquire"    column="autoacquire"    />
+        <result property="isvirtual"    column="isvirtual"    />
+        <result property="meterlevel"    column="meterlevel"    />
+        <result property="ratio"    column="ratio"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="metertype"    column="metertype"    />
+        <result property="orgname"    column="orgname"    />
+        <result property="energy"    column="energy"    />
+        <result property="icon"    column="icon"    />
+    </resultMap>
+
+    <sql id="selectEmsMetersVo">
+    				    select em.id, em.metername, em.metertypeid, em.orgid, em.energyid, u.id as unitid,em.uniquecode, em.meterstate, em.autoacquire, em.isvirtual, em.meterlevel, em.ratio, em.create_by, em.create_time, em.update_by, em.update_time,sdp.dept_name as orgname,emt.node_type as metertype,emt.icon,ee.energyname as energy from ems_meters em
+			 LEFT JOIN sys_node_type nt on em.orgid=nt.node_type_id
+			 LEFT JOIN (select * from  sys_node_type where node_class_id=1004) emt on  em.metertypeid=emt.node_type_id
+			 LEFT JOIN ems_energy ee on em.energyid=ee.id
+			 	left join sys_dept sdp on em.orgid=sdp.dept_id
+            LEFT JOIN ems_energy_unit u on ee.unitid=u.id
+    </sql>
+
+    <select id="selectEmsMetersList" parameterType="EmsMeters" resultMap="EmsMetersResult">
+        <include refid="selectEmsMetersVo"/>
+        <where>  
+            <if test="metername != null  and metername != ''"> and em.metername like concat('%', #{metername}, '%')</if>
+            <if test="metertypeid != null "> and em.metertypeid = #{metertypeid}</if>
+            <if test="orgid != null "> and em.orgid = #{orgid}</if>
+            <if test="energyid != null "> and em.energyid = #{energyid}</if>
+            <if test="uniquecode != null  and uniquecode != ''"> and em.uniquecode like concat('%', #{uniquecode}, '%')</if>
+            <if test="meterstate != null "> and em.meterstate = #{meterstate}</if>
+            <if test="autoacquire != null "> and em.autoacquire = #{autoacquire}</if>
+            <if test="isvirtual != null "> and em.isvirtual = #{isvirtual}</if>
+            <if test="meterlevel != null "> and em.meterlevel = #{meterlevel}</if>
+            <if test="ratio != null "> and em.ratio = #{ratio}</if>
+            ${params.meterDataScope}
+        </where>
+    </select>
+    
+    <select id="selectEmsMetersById" parameterType="Long" resultMap="EmsMetersResult">
+        <include refid="selectEmsMetersVo"/>
+        where em.id = #{id}
+    </select>
+
+    <select id="selectEmsMetersByOrgId" parameterType="Long" resultMap="EmsMetersResult">
+        <include refid="selectEmsMetersVo"/>
+        where em.orgid = #{orgid}
+    </select>
+
+    <select id="selectEmsMetersByIds" parameterType="String" resultMap="EmsMetersResult">
+        <include refid="selectEmsMetersVo"/>
+        where em.id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+    <select id="selectEmsMetersByOrgIds" resultType="com.fportal.system.domain.EmsMeters">
+        <include refid="selectEmsMetersVo"/>
+        where em.orgid in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <insert id="insertEmsMeters" parameterType="EmsMeters" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_meters
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="metername != null and metername != ''">metername,</if>
+            <if test="metertypeid != null">metertypeid,</if>
+            <if test="orgid != null">orgid,</if>
+            <if test="energyid != null">energyid,</if>
+            <if test="uniquecode != null">uniquecode,</if>
+            <if test="meterstate != null">meterstate,</if>
+            <if test="autoacquire != null">autoacquire,</if>
+            <if test="isvirtual != null">isvirtual,</if>
+            <if test="meterlevel != null">meterlevel,</if>
+            <if test="ratio != null">ratio,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="metername != null and metername != ''">#{metername},</if>
+            <if test="metertypeid != null">#{metertypeid},</if>
+            <if test="orgid != null">#{orgid},</if>
+            <if test="energyid != null">#{energyid},</if>
+            <if test="uniquecode != null">#{uniquecode},</if>
+            <if test="meterstate != null">#{meterstate},</if>
+            <if test="autoacquire != null">#{autoacquire},</if>
+            <if test="isvirtual != null">#{isvirtual},</if>
+            <if test="meterlevel != null">#{meterlevel},</if>
+            <if test="ratio != null">#{ratio},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsMeters" parameterType="EmsMeters">
+        update ems_meters
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="metername != null and metername != ''">metername = #{metername},</if>
+            <if test="metertypeid != null">metertypeid = #{metertypeid},</if>
+            <if test="orgid != null">orgid = #{orgid},</if>
+            <if test="energyid != null">energyid = #{energyid},</if>
+            <if test="uniquecode != null">uniquecode = #{uniquecode},</if>
+            <if test="meterstate != null">meterstate = #{meterstate},</if>
+            <if test="autoacquire != null">autoacquire = #{autoacquire},</if>
+            <if test="isvirtual != null">isvirtual = #{isvirtual},</if>
+            <if test="meterlevel != null">meterlevel = #{meterlevel},</if>
+            <if test="ratio != null">ratio = #{ratio},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsMetersById" parameterType="Long">
+        delete from ems_meters where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsMetersByIds" parameterType="String">
+        delete from ems_meters where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

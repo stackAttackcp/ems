@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysMobileAppBaseMapper">
+    
+    <resultMap type="SysMobileAppBase" id="SysMobileAppBaseResult">
+        <result property="id"    column="id"    />
+        <result property="busiClassId"    column="busi_class_id"    />
+        <result property="busiTypeId"    column="busi_type_id"    />
+        <result property="busiNo"    column="busi_no"    />
+        <result property="appName"    column="app_name"    />
+        <result property="appDesc"    column="app_desc"    />
+        <result property="useState"    column="use_state"    />
+        <result property="companyName"    column="company_name"    />
+        <result property="companyTel"    column="company_tel"    />
+        <result property="companySite"    column="company_site"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSysMobileAppBaseVo">
+        select id, busi_class_id, busi_type_id, busi_no, app_name, app_desc, use_state, company_name, company_tel, company_site, create_by, create_time, update_by, update_time from sys_mobile_app_base
+    </sql>
+
+    <select id="selectSysMobileAppBaseList" parameterType="SysMobileAppBase" resultMap="SysMobileAppBaseResult">
+        <include refid="selectSysMobileAppBaseVo"/>
+        <where>  
+            <if test="busiClassId != null "> and busi_class_id = #{busiClassId}</if>
+            <if test="busiTypeId != null "> and busi_type_id = #{busiTypeId}</if>
+            <if test="busiNo != null  and busiNo != ''"> and busi_no = #{busiNo}</if>
+            <if test="appName != null  and appName != ''"> and app_name like concat('%', #{appName}, '%')</if>
+            <if test="appDesc != null  and appDesc != ''"> and app_desc like concat('%', #{appDesc}, '%')</if>
+            <if test="useState != null "> and use_state = #{useState}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysMobileAppBaseById" parameterType="Long" resultMap="SysMobileAppBaseResult">
+        <include refid="selectSysMobileAppBaseVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSysMobileAppBase" parameterType="SysMobileAppBase" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_mobile_app_base
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id,</if>
+            <if test="busiTypeId != null">busi_type_id,</if>
+            <if test="busiNo != null and busiNo != ''">busi_no,</if>
+            <if test="appName != null and appName != ''">app_name,</if>
+            <if test="appDesc != null">app_desc,</if>
+            <if test="useState != null">use_state,</if>
+            <if test="companyName != null">company_name,</if>
+            <if test="companyTel != null">company_tel,</if>
+            <if test="companySite != null">company_site,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">#{busiClassId},</if>
+            <if test="busiTypeId != null">#{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">#{busiNo},</if>
+            <if test="appName != null and appName != ''">#{appName},</if>
+            <if test="appDesc != null">#{appDesc},</if>
+            <if test="useState != null">#{useState},</if>
+            <if test="companyName != null">#{companyName},</if>
+            <if test="companyTel != null">#{companyTel},</if>
+            <if test="companySite != null">#{companySite},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysMobileAppBase" parameterType="SysMobileAppBase">
+        update sys_mobile_app_base
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id = #{busiClassId},</if>
+            <if test="busiTypeId != null">busi_type_id = #{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">busi_no = #{busiNo},</if>
+            <if test="appName != null and appName != ''">app_name = #{appName},</if>
+            <if test="appDesc != null">app_desc = #{appDesc},</if>
+            <if test="useState != null">use_state = #{useState},</if>
+            <if test="companyName != null">company_name = #{companyName},</if>
+            <if test="companyTel != null">company_tel = #{companyTel},</if>
+            <if test="companySite != null">company_site = #{companySite},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysMobileAppBaseById" parameterType="Long">
+        delete from sys_mobile_app_base where id = #{id}
+    </delete>
+
+    <delete id="deleteSysMobileAppBaseByIds" parameterType="String">
+        delete from sys_mobile_app_base where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

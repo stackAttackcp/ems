@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsEnergyhistoryrecordMapper">
+    
+    <resultMap type="EmsEnergyhistoryrecord" id="EmsEnergyhistoryrecordResult">
+        <result property="id"    column="id"    />
+        <result property="blstate"    column="blstate"    />
+        <result property="stime"    column="stime"    />
+        <result property="etime"    column="etime"    />
+        <result property="result"    column="result"    />
+        <result property="meters"    column="meters"    />
+        <result property="recordtime"    column="recordtime"    />
+    </resultMap>
+
+    <sql id="selectEmsEnergyhistoryrecordVo">
+        select id, blstate, stime, etime, result, meters, recordtime from ems_energyhistoryrecord
+    </sql>
+
+    <select id="selectEmsEnergyhistoryrecordList" parameterType="EmsEnergyhistoryrecord" resultMap="EmsEnergyhistoryrecordResult">
+        <include refid="selectEmsEnergyhistoryrecordVo"/>
+        <where>  
+            <if test="blstate != null "> and blstate = #{blstate}</if>
+            <if test="stime != null "> and #{stime} >= stime</if>
+            <if test="etime != null "> and etime >= #{etime}</if>
+        </where>
+        order by recordtime desc
+    </select>
+    
+    <select id="selectEmsEnergyhistoryrecordById" parameterType="Long" resultMap="EmsEnergyhistoryrecordResult">
+        <include refid="selectEmsEnergyhistoryrecordVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertEmsEnergyhistoryrecord" parameterType="EmsEnergyhistoryrecord" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_energyhistoryrecord
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="blstate != null">blstate,</if>
+            <if test="stime != null">stime,</if>
+            <if test="etime != null">etime,</if>
+            <if test="result != null">result,</if>
+            <if test="meters != null">meters,</if>
+            <if test="recordtime != null">recordtime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="blstate != null">#{blstate},</if>
+            <if test="stime != null">#{stime},</if>
+            <if test="etime != null">#{etime},</if>
+            <if test="result != null">#{result},</if>
+            <if test="meters != null">#{meters},</if>
+            <if test="recordtime != null">#{recordtime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsEnergyhistoryrecord" parameterType="EmsEnergyhistoryrecord">
+        update ems_energyhistoryrecord
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="blstate != null">blstate = #{blstate},</if>
+            <if test="stime != null">stime = #{stime},</if>
+            <if test="etime != null">etime = #{etime},</if>
+            <if test="result != null">result = #{result},</if>
+            <if test="meters != null">meters = #{meters},</if>
+            <if test="recordtime != null">recordtime = #{recordtime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsEnergyhistoryrecordById" parameterType="Long">
+        delete from ems_energyhistoryrecord where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsEnergyhistoryrecordByIds" parameterType="String">
+        delete from ems_energyhistoryrecord where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

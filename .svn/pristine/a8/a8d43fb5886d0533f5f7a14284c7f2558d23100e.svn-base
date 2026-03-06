@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsFormulamapsdayhistoryMapper">
+    
+    <resultMap type="EmsFormulamapsdayhistory" id="EmsFormulamapsdayhistoryResult">
+        <result property="id"    column="id"    />
+        <result property="calctorformulasId"    column="calctorformulasId"    />
+        <result property="meterid"    column="meterid"    />
+        <result property="formulatype"    column="formulatype"    />
+        <result property="formularatio"    column="formularatio"    />
+        <result property="mapstate"    column="mapstate"    />
+        <result property="metername"    column="metername"    />
+    </resultMap>
+
+    <sql id="selectEmsFormulamapsdayhistoryVo">
+        select ec.id,ec.calctorformulasId,ec.meterid,ec.formulatype,ec.formularatio,ec.mapstate,em.metername from ems_formulamapsdayhistory ec
+        left join ems_meters em on em.id=ec.meterid
+    </sql>
+
+    <select id="selectEmsFormulamapsdayhistoryList" parameterType="EmsFormulamapsdayhistory" resultMap="EmsFormulamapsdayhistoryResult">
+        <include refid="selectEmsFormulamapsdayhistoryVo"/>
+        <where>
+            <if test="calctorformulasId != null "> and ec.calctorformulasId = #{calctorformulasId}</if>
+            <if test="meterid != null "> and ec.meterid = #{meterid}</if>
+            <if test="formulatype != null "> and ec.formulatype = #{formulatype}</if>
+            <if test="formularatio != null "> and ec.formularatio = #{formularatio}</if>
+            <if test="mapstate != null "> and ec.mapstate = #{mapstate}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsFormulamapsdayhistoryById" parameterType="Long" resultMap="EmsFormulamapsdayhistoryResult">
+        <include refid="selectEmsFormulamapsdayhistoryVo"/>
+        where ec.id = #{id}
+    </select>
+
+    <insert id="insertEmsFormulamapsdayhistory" parameterType="EmsFormulamapsdayhistory" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_formulamapsdayhistory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="calctorformulasId != null">calctorformulasId,</if>
+            <if test="meterid != null">meterid,</if>
+            <if test="formulatype != null">formulatype,</if>
+            <if test="formularatio != null">formularatio,</if>
+            <if test="mapstate != null">mapstate,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="calctorformulasId != null">#{calctorformulasId},</if>
+            <if test="meterid != null">#{meterid},</if>
+            <if test="formulatype != null">#{formulatype},</if>
+            <if test="formularatio != null">#{formularatio},</if>
+            <if test="mapstate != null">#{mapstate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsFormulamapsdayhistory" parameterType="EmsFormulamapsdayhistory">
+        update ems_formulamapsdayhistory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="calctorformulasId != null">calctorformulasId = #{calctorformulasId},</if>
+            <if test="meterid != null">meterid = #{meterid},</if>
+            <if test="formulatype != null">formulatype = #{formulatype},</if>
+            <if test="formularatio != null">formularatio = #{formularatio},</if>
+            <if test="mapstate != null">mapstate = #{mapstate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsFormulamapsdayhistoryById" parameterType="Long">
+        delete from ems_formulamapsdayhistory where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsFormulamapsdayhistoryByIds" parameterType="String">
+        delete from ems_formulamapsdayhistory where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

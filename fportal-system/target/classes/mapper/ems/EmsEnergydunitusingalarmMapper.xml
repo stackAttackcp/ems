@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsEnergydunitusingalarmMapper">
+    
+    <resultMap type="EmsEnergydunitusingalarm" id="EmsEnergydunitusingalarmResult">
+        <result property="id"    column="id"    />
+        <result property="calctorid"    column="calctorid"    />
+        <result property="producttypeid"    column="producttypeid"    />
+        <result property="energyid"    column="energyid"    />
+        <result property="energyusetypeid"    column="energyusetypeid"    />
+        <result property="reportdate"    column="reportdate"    />
+        <result property="alarmdate"    column="alarmdate"    />
+        <result property="alarmtype"    column="alarmtype"    />
+        <result property="alarmstate"    column="alarmstate"    />
+        <result property="alarmlevel"    column="alarmlevel"    />
+        <result property="quotavalue"    column="quotavalue"    />
+        <result property="alarmlimitvalue"    column="alarmlimitvalue"    />
+        <result property="alarmvalue"    column="alarmvalue"    />
+        <result property="remark"    column="remark"    />
+        <result property="alarminfo"    column="alarminfo"    />
+        <result property="deptName"    column="deptName"    />
+        <result property="energyname"    column="energyname"    />
+        <result property="energyusetype"    column="energyusetype"    />
+        <result property="producttype"    column="producttype"    />
+    </resultMap>
+
+    <sql id="selectEmsEnergydunitusingalarmVo">
+        select c.id, c.calctorid, c.producttypeid, c.energyid, c.energyusetypeid, c.reportdate, c.alarmdate, c.alarmtype, c.alarmstate, c.alarmlevel, c.quotavalue, c.alarmlimitvalue, c.alarmvalue, c.remark, c.alarminfo,
+          em.dept_name as deptName,eeu.energyusetype,ee.energyname,vp.ProductTypeModel as producttype
+          from ems_energydunitusingalarm c
+         LEFT JOIN sys_dept em on em.dept_id=c.calctorid
+        LEFT JOIN ems_energy_usetype eeu on c.energyusetypeid=eeu.id
+        LEFT JOIN ems_energy ee on c.energyid=ee.id
+       LEFT JOIN v_producttypeinfo vp ON c.producttypeid = vp.producttypeid
+    </sql>
+
+    <select id="selectEmsEnergydunitusingalarmList" parameterType="EmsEnergydunitusingalarm" resultMap="EmsEnergydunitusingalarmResult">
+        <include refid="selectEmsEnergydunitusingalarmVo"/>
+        <where>  
+            <if test="calctorid != null "> and c.calctorid = #{calctorid}</if>
+            <if test="energyid != null "> and c.energyid = #{energyid}</if>
+            <if test="reportdate != null "> and c.reportdate = #{reportdate}</if>
+            <if test="reportstart != null "> and c.reportdate >= #{reportstart}</if>
+            <if test="reportend != null "> and #{reportend} >=c.reportdate  </if>
+            <if test="alarmstate != null "> and c.alarmstate = #{alarmstate}</if>
+            <if test="alarmlevel != null "> and c.alarmlevel = #{alarmlevel}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsEnergydunitusingalarmById" parameterType="Long" resultMap="EmsEnergydunitusingalarmResult">
+        <include refid="selectEmsEnergydunitusingalarmVo"/>
+        where c.id = #{id}
+    </select>
+
+    <insert id="insertEmsEnergydunitusingalarm" parameterType="EmsEnergydunitusingalarm" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_energydunitusingalarm
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="calctorid != null">calctorid,</if>
+            <if test="producttypeid != null">producttypeid,</if>
+            <if test="energyid != null">energyid,</if>
+            <if test="energyusetypeid != null">energyusetypeid,</if>
+            <if test="reportdate != null">reportdate,</if>
+            <if test="alarmdate != null">alarmdate,</if>
+            <if test="alarmtype != null">alarmtype,</if>
+            <if test="alarmstate != null">alarmstate,</if>
+            <if test="alarmlevel != null">alarmlevel,</if>
+            <if test="quotavalue != null">quotavalue,</if>
+            <if test="alarmlimitvalue != null">alarmlimitvalue,</if>
+            <if test="alarmvalue != null">alarmvalue,</if>
+            <if test="remark != null">remark,</if>
+            <if test="alarminfo != null">alarminfo,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="calctorid != null">#{calctorid},</if>
+            <if test="producttypeid != null">#{producttypeid},</if>
+            <if test="energyid != null">#{energyid},</if>
+            <if test="energyusetypeid != null">#{energyusetypeid},</if>
+            <if test="reportdate != null">#{reportdate},</if>
+            <if test="alarmdate != null">#{alarmdate},</if>
+            <if test="alarmtype != null">#{alarmtype},</if>
+            <if test="alarmstate != null">#{alarmstate},</if>
+            <if test="alarmlevel != null">#{alarmlevel},</if>
+            <if test="quotavalue != null">#{quotavalue},</if>
+            <if test="alarmlimitvalue != null">#{alarmlimitvalue},</if>
+            <if test="alarmvalue != null">#{alarmvalue},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="alarminfo != null">#{alarminfo},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsEnergydunitusingalarm" parameterType="EmsEnergydunitusingalarm">
+        update ems_energydunitusingalarm
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="calctorid != null">calctorid = #{calctorid},</if>
+            <if test="producttypeid != null">producttypeid = #{producttypeid},</if>
+            <if test="energyid != null">energyid = #{energyid},</if>
+            <if test="energyusetypeid != null">energyusetypeid = #{energyusetypeid},</if>
+            <if test="reportdate != null">reportdate = #{reportdate},</if>
+            <if test="alarmdate != null">alarmdate = #{alarmdate},</if>
+            <if test="alarmtype != null">alarmtype = #{alarmtype},</if>
+            <if test="alarmstate != null">alarmstate = #{alarmstate},</if>
+            <if test="alarmlevel != null">alarmlevel = #{alarmlevel},</if>
+            <if test="quotavalue != null">quotavalue = #{quotavalue},</if>
+            <if test="alarmlimitvalue != null">alarmlimitvalue = #{alarmlimitvalue},</if>
+            <if test="alarmvalue != null">alarmvalue = #{alarmvalue},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="alarminfo != null">alarminfo = #{alarminfo},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsEnergydunitusingalarmById" parameterType="Long">
+        delete from ems_energydunitusingalarm where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsEnergydunitusingalarmByIds" parameterType="String">
+        delete from ems_energydunitusingalarm where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

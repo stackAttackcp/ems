@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsTagAlarmRealMapper">
+    
+    <resultMap type="EmsTagAlarmReal" id="EmsTagAlarmRealResult">
+        <result property="id"    column="id"    />
+        <result property="tagInfoId"    column="tag_info_id"    />
+        <result property="alarmLevel"    column="alarm_level"    />
+        <result property="ruleTypeId"    column="rule_type_id"    />
+        <result property="lLimitVal"    column="l_limit_val"    />
+        <result property="upLimitVal"    column="up_limit_val"    />
+        <result property="alarmState"    column="alarm_state"    />
+        <result property="alarmValue"    column="alarm_value"    />
+        <result property="ruleVal"    column="rule_val"    />
+        <result property="ruleDesc"    column="rule_desc"    />
+        <result property="alarmMsg"    column="alarm_msg"    />
+        <result property="alarmQuantity"    column="alarm_quantity"    />
+        <result property="alarmStartTime"    column="alarm_start_time"    />
+        <result property="recoveryValue"    column="recovery_value"    />
+        <result property="recoveryTime"    column="recovery_time"    />
+        <result property="ackTime"    column="ack_time"    />
+        <result property="ackUser"    column="ack_user"    />
+        <result property="ackValue"    column="ack_value"    />
+        <result property="remark"    column="remark"    />
+        <result property="ackState"    column="ack_state"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="tagId"    column="tag_id"    />
+        <result property="longName"    column="long_name"    />
+        <result property="tagDesc"    column="tag_desc"    />
+        <result property="dataType"    column="data_type"    />
+    </resultMap>
+
+    <sql id="selectEmsTagAlarmRealVo">
+      select tareal.id, tareal.tag_info_id, tareal.alarm_level, tareal.rule_type_id,  tareal.rule_val,tareal.l_limit_val, tareal.up_limit_val, tareal.alarm_state, tareal.alarm_value, tareal.rule_desc, tareal.alarm_msg, tareal.alarm_quantity, tareal.alarm_start_time, tareal.recovery_value, tareal.recovery_time, tareal.ack_time, tareal.ack_user, tareal.ack_value, tareal.remark, tareal.ack_state, tareal.create_by, tareal.create_time, tareal.update_by, tareal.update_time,sti.tag_id,sti.long_name,sti.tag_desc,sti.data_type
+from ems_tag_alarm_real tareal LEFT JOIN sys_tag_info sti on tareal.tag_info_id=sti.id</sql>
+
+    <select id="selectEmsTagAlarmRealList" parameterType="EmsTagAlarmReal" resultMap="EmsTagAlarmRealResult">
+        <include refid="selectEmsTagAlarmRealVo"/>
+        <where>  
+            <if test="tagInfoId != null "> and tareal.tag_info_id = #{tagInfoId}</if>
+            <if test="alarmLevel != null "> and tareal.alarm_level = #{alarmLevel}</if>
+            <if test="ruleTypeId != null "> and tareal.rule_type_id = #{ruleTypeId}</if>
+            <if test="alarmState != null "> and tareal.alarm_state = #{alarmState}</if>
+            <if test="ruleDesc != null  and ruleDesc != ''">  and tareal.rule_desc like concat('%', #{ruleDesc}, '%')</if>
+            <if test="alarmMsg != null  and alarmMsg != ''"> and tareal.alarm_msg  like concat('%', #{alarmMsg}, '%')</if>
+            <if test="alarmStartTime != null "> and tareal.alarm_start_time = #{alarmStartTime}</if>
+            <if test="recoveryTime != null "> and tareal.recovery_time = #{recoveryTime}</if>
+            <if test="ackTime != null "> and tareal.ack_time = #{ackTime}</if>
+            <if test="ackUser != null  and ackUser != ''"> and tareal.ack_user  like concat('%', #{ackUser}, '%')</if>
+            <if test="ackState != null "> and tareal.ack_state = #{ackState}</if>
+            <if test="alarmStartTimeStart != null "> and tareal.alarm_start_time >= #{alarmStartTimeStart}</if>
+            <if test="alarmStartTimeEnd != null "> and  #{alarmStartTimeEnd} >= tareal.alarm_start_time</if>
+            <if test="ackTimeStart != null "> and tareal.ack_time >= #{ackTimeStart}</if>
+            <if test="ackTimeEnd != null "> and  #{ackTimeEnd} >= tareal.ack_time</if>
+            <if test="longName != null  and longName != ''"> and sti.long_name  like concat('%', #{longName}, '%')</if>
+            ${params.tagDataScope}
+        </where>
+        order by tareal.alarm_start_time desc
+    </select>
+
+    <select id="selectEmsTagAlarmRealListNotice" parameterType="EmsTagAlarmReal" resultMap="EmsTagAlarmRealResult">
+        <include refid="selectEmsTagAlarmRealVo"/>
+        <where>
+            and tareal.alarm_state not in (-2,0) and tareal.ack_state = 0
+            ${params.tagDataScope}
+        </where>
+        order by tareal.alarm_start_time desc
+    </select>
+
+
+    <select id="selectEmsTagAlarmRealById" parameterType="Long" resultMap="EmsTagAlarmRealResult">
+        <include refid="selectEmsTagAlarmRealVo"/>
+        where tareal.id = #{id}
+    </select>
+
+    <insert id="insertEmsTagAlarmReal" parameterType="EmsTagAlarmReal" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_tag_alarm_real
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tagInfoId != null">tag_info_id,</if>
+            <if test="alarmLevel != null">alarm_level,</if>
+            <if test="ruleTypeId != null">rule_type_id,</if>
+            <if test="lLimitVal != null">l_limit_val,</if>
+            <if test="upLimitVal != null">up_limit_val,</if>
+            <if test="alarmState != null">alarm_state,</if>
+            <if test="alarmValue != null">alarm_value,</if>
+            <if test="ruleDesc != null">rule_desc,</if>
+            <if test="ruleVal != null">rule_val,</if>
+            <if test="alarmMsg != null">alarm_msg,</if>
+            <if test="alarmQuantity != null">alarm_quantity,</if>
+            <if test="alarmStartTime != null">alarm_start_time,</if>
+            <if test="recoveryValue != null">recovery_value,</if>
+            <if test="recoveryTime != null">recovery_time,</if>
+            <if test="ackTime != null">ack_time,</if>
+            <if test="ackUser != null">ack_user,</if>
+            <if test="ackValue != null">ack_value,</if>
+            <if test="remark != null">remark,</if>
+            <if test="ackState != null">ack_state,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tagInfoId != null">#{tagInfoId},</if>
+            <if test="alarmLevel != null">#{alarmLevel},</if>
+            <if test="ruleTypeId != null">#{ruleTypeId},</if>
+            <if test="lLimitVal != null">#{lLimitVal},</if>
+            <if test="upLimitVal != null">#{upLimitVal},</if>
+            <if test="alarmState != null">#{alarmState},</if>
+            <if test="alarmValue != null">#{alarmValue},</if>
+            <if test="ruleVal != null">#{ruleVal},</if>
+            <if test="ruleDesc != null">#{ruleDesc},</if>
+            <if test="alarmMsg != null">#{alarmMsg},</if>
+            <if test="alarmQuantity != null">#{alarmQuantity},</if>
+            <if test="alarmStartTime != null">#{alarmStartTime},</if>
+            <if test="recoveryValue != null">#{recoveryValue},</if>
+            <if test="recoveryTime != null">#{recoveryTime},</if>
+            <if test="ackTime != null">#{ackTime},</if>
+            <if test="ackUser != null">#{ackUser},</if>
+            <if test="ackValue != null">#{ackValue},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="ackState != null">#{ackState},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="confirmEmsTagAlarmReal" parameterType="EmsTagAlarmReal">
+        update ems_tag_alarm_real
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="ackTime != null">ack_time = #{ackTime},</if>
+            <if test="ackUser != null">ack_user = #{ackUser},</if>
+            <if test="ackValue != null">ack_value = #{ackValue},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="ackState != null">ack_state = #{ackState},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="updateEmsTagAlarmReal" parameterType="EmsTagAlarmReal">
+        update ems_tag_alarm_real
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tagInfoId != null">tag_info_id = #{tagInfoId},</if>
+            <if test="alarmLevel != null">alarm_level = #{alarmLevel},</if>
+            <if test="ruleTypeId != null">rule_type_id = #{ruleTypeId},</if>
+            <if test="lLimitVal != null">l_limit_val = #{lLimitVal},</if>
+            <if test="upLimitVal != null">up_limit_val = #{upLimitVal},</if>
+            <if test="alarmState != null">alarm_state = #{alarmState},</if>
+            <if test="alarmValue != null">alarm_value = #{alarmValue},</if>
+            <if test="ruleVal != null">rule_val = #{ruleVal},</if>
+            <if test="ruleDesc != null">rule_desc = #{ruleDesc},</if>
+            <if test="alarmMsg != null">alarm_msg = #{alarmMsg},</if>
+            <if test="alarmQuantity != null">alarm_quantity = #{alarmQuantity},</if>
+            <if test="alarmStartTime != null">alarm_start_time = #{alarmStartTime},</if>
+            <if test="recoveryValue != null">recovery_value = #{recoveryValue},</if>
+            <if test="recoveryTime != null">recovery_time = #{recoveryTime},</if>
+            <if test="ackTime != null">ack_time = #{ackTime},</if>
+            <if test="ackUser != null">ack_user = #{ackUser},</if>
+            <if test="ackValue != null">ack_value = #{ackValue},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="ackState != null">ack_state = #{ackState},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <delete id="deleteEmsTagAlarmRealById" parameterType="Long">
+        delete from ems_tag_alarm_real where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsTagAlarmRealByIds" parameterType="String">
+        delete from ems_tag_alarm_real where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

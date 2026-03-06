@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsCalctorenergymetermapsMapper">
+    
+    <resultMap type="EmsCalctorenergymetermaps" id="EmsCalctorenergymetermapsResult">
+        <result property="id"    column="id"    />
+        <result property="calctorformulasId"    column="calctorformulasId"    />
+        <result property="meterid"    column="meterid"    />
+        <result property="formulatype"    column="formulatype"    />
+        <result property="formularatio"    column="formularatio"    />
+        <result property="mapstate"    column="mapstate"    />
+        <result property="metername"    column="metername"    />
+    </resultMap>
+
+    <sql id="selectEmsCalctorenergymetermapsVo">
+        select ec.id,ec.calctorformulasId,ec.meterid,ec.formulatype,ec.formularatio,ec.mapstate,em.metername from ems_calctorenergymetermaps ec
+        left join ems_meters em on em.id=ec.meterid
+    </sql>
+
+    <select id="selectEmsCalctorenergymetermapsList" parameterType="EmsCalctorenergymetermaps" resultMap="EmsCalctorenergymetermapsResult">
+        <include refid="selectEmsCalctorenergymetermapsVo"/>
+        <where>  
+            <if test="calctorformulasId != null  and calctorformulasId != ''"> and ec.calctorformulasId = #{calctorformulasId}</if>
+            <if test="meterid != null  and meterid != ''"> and ec.meterid = #{meterid}</if>
+            <if test="formulatype != null "> and ec.formulatype = #{formulatype}</if>
+            <if test="formularatio != null "> and ec.formularatio = #{formularatio}</if>
+            <if test="mapstate != null "> and ec.mapstate = #{mapstate}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsCalctorenergymetermapsById" parameterType="Long" resultMap="EmsCalctorenergymetermapsResult">
+        <include refid="selectEmsCalctorenergymetermapsVo"/>
+        where ec.id = #{id}
+    </select>
+
+    <insert id="insertEmsCalctorenergymetermaps" parameterType="EmsCalctorenergymetermaps" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_calctorenergymetermaps
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="calctorformulasId != null and calctorformulasId != ''">calctorformulasId,</if>
+            <if test="meterid != null and meterid != ''">meterid,</if>
+            <if test="formulatype != null">formulatype,</if>
+            <if test="formularatio != null">formularatio,</if>
+            <if test="mapstate != null">mapstate,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="calctorformulasId != null and calctorformulasId != ''">#{calctorformulasId},</if>
+            <if test="meterid != null and meterid != ''">#{meterid},</if>
+            <if test="formulatype != null">#{formulatype},</if>
+            <if test="formularatio != null">#{formularatio},</if>
+            <if test="mapstate != null">#{mapstate},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsCalctorenergymetermaps" parameterType="EmsCalctorenergymetermaps">
+        update ems_calctorenergymetermaps
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="calctorformulasId != null and calctorformulasId != ''">calctorformulasId = #{calctorformulasId},</if>
+            <if test="meterid != null and meterid != ''">meterid = #{meterid},</if>
+            <if test="formulatype != null">formulatype = #{formulatype},</if>
+            <if test="formularatio != null">formularatio = #{formularatio},</if>
+            <if test="mapstate != null">mapstate = #{mapstate},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsCalctorenergymetermapsById" parameterType="Long">
+        delete from ems_calctorenergymetermaps where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsCalctorenergymetermapsByIds" parameterType="String">
+        delete from ems_calctorenergymetermaps where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

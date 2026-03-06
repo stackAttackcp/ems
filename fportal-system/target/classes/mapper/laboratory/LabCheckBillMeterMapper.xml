@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.LabCheckBillMeterMapper">
+    
+    <resultMap type="LabCheckBillMeter" id="LabCheckBillMeterResult">
+        <result property="id"    column="id"    />
+        <result property="checkBillId"    column="check_bill_id"    />
+        <result property="meterId"    column="meter_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="metername"    column="metername"    />
+        <result property="metertypeid"    column="metertypeid"    />
+        <result property="energyid"    column="energyid"    />
+        <result property="uniquecode"    column="uniquecode"    />
+        <result property="ratio"    column="ratio"    />
+        <result property="metertype"    column="metertype"    />
+        <result property="energy"    column="energy"    />
+    </resultMap>
+
+    <sql id="selectLabCheckBillMeterVo">
+        select lcbm.id, lcbm.check_bill_id, lcbm.meter_id, lcbm.create_by, lcbm.create_time, lcbm.update_by, lcbm.update_time,em.metername, em.metertypeid, em.orgid, em.energyid, em.uniquecode, em.meterstate, em.autoacquire, em.isvirtual, em.meterlevel, em.ratio,nt.node_type as orgname,emt.node_type as metertype,ee.energyname as energy from lab_check_bill_meter lcbm
+LEFT JOIN ems_meters em on lcbm.meter_id=em.id
+	 LEFT JOIN sys_node_type nt on em.orgid=nt.node_type_id
+			 LEFT JOIN (select * from  sys_node_type where node_class_id=1004) emt on  em.metertypeid=emt.node_type_id
+			 LEFT JOIN ems_energy ee on em.energyid=ee.id
+    </sql>
+
+    <select id="selectLabCheckBillMeterList" parameterType="LabCheckBillMeter" resultMap="LabCheckBillMeterResult">
+        <include refid="selectLabCheckBillMeterVo"/>
+        <where>  
+            <if test="checkBillId != null "> and lcbm.check_bill_id = #{checkBillId}</if>
+            <if test="meterId != null "> and lcbm.meter_id = #{meterId}</if>
+            <if test="metername != null  and metername != ''"> and em.metername like concat('%', #{metername}, '%')</if>
+            <if test="metertypeid != null "> and em.metertypeid = #{metertypeid}</if>
+            <if test="energyid != null "> and em.energyid = #{energyid}</if>
+            <if test="uniquecode != null  and uniquecode != ''"> and em.uniquecode like concat('%', #{uniquecode}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectLabCheckBillMeterById" parameterType="Long" resultMap="LabCheckBillMeterResult">
+        <include refid="selectLabCheckBillMeterVo"/>
+        where lcbm.id = #{id}
+    </select>
+
+    <insert id="insertLabCheckBillMeter" parameterType="LabCheckBillMeter" useGeneratedKeys="true" keyProperty="id">
+        insert into lab_check_bill_meter
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="checkBillId != null">check_bill_id,</if>
+            <if test="meterId != null">meter_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="checkBillId != null">#{checkBillId},</if>
+            <if test="meterId != null">#{meterId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLabCheckBillMeter" parameterType="LabCheckBillMeter">
+        update lab_check_bill_meter
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="checkBillId != null">check_bill_id = #{checkBillId},</if>
+            <if test="meterId != null">meter_id = #{meterId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLabCheckBillMeterById" parameterType="Long">
+        delete from lab_check_bill_meter where id = #{id}
+    </delete>
+
+    <delete id="deleteLabCheckBillMeterByIds" parameterType="String">
+        delete from lab_check_bill_meter where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

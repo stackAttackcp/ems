@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.ProducttypeinfoMapper">
+    
+    <resultMap type="Producttypeinfo" id="ProducttypeinfoResult">
+        <result property="producttypeid"    column="producttypeid"    />
+        <result property="producttype"    column="producttype"    />
+        <result property="code"    column="code"    />
+        <result property="model"    column="model"    />
+        <result property="specifiction"    column="specifiction"    />
+        <result property="price"    column="price"    />
+        <result property="unitid"    column="unitid"    />
+        <result property="material"    column="material"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="unittype"    column="unittype"    />
+        <result property="productTypeModelSpec"    column="producttype_model_spec"    />
+    </resultMap>
+
+    <sql id="selectProducttypeinfoVo">
+    select m.producttypeid, m.producttype, m.code, m.model, m.specifiction, m.price, m.unitid, m.material,eeu.unittype,
+		CONCAT(m.ProductType,'_',m.model,'_',m.Specifiction) as producttype_model_spec
+        from producttypeinfo m
+        LEFT JOIN ems_energy_unit eeu on m.unitid=eeu.id
+    </sql>
+
+    <select id="selectProducttypeinfoList" parameterType="Producttypeinfo" resultMap="ProducttypeinfoResult">
+        <include refid="selectProducttypeinfoVo"/>
+        <where>  
+            <if test="producttype != null  and producttype != ''"> and m.producttype like concat('%', #{producttype}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectProducttypeinfoByProducttypeid" parameterType="Long" resultMap="ProducttypeinfoResult">
+        <include refid="selectProducttypeinfoVo"/>
+        where m.producttypeid = #{producttypeid}
+    </select>
+
+    <insert id="insertProducttypeinfo" parameterType="Producttypeinfo" useGeneratedKeys="true" keyProperty="producttypeid">
+        insert into producttypeinfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="producttype != null and producttype != ''">producttype,</if>
+            <if test="code != null">code,</if>
+            <if test="model != null">model,</if>
+            <if test="specifiction != null">specifiction,</if>
+            <if test="price != null">price,</if>
+            <if test="unitid != null">unitid,</if>
+            <if test="material != null">material,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="producttype != null and producttype != ''">#{producttype},</if>
+            <if test="code != null">#{code},</if>
+            <if test="model != null">#{model},</if>
+            <if test="specifiction != null">#{specifiction},</if>
+            <if test="price != null">#{price},</if>
+            <if test="unitid != null">#{unitid},</if>
+            <if test="material != null">#{material},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateProducttypeinfo" parameterType="Producttypeinfo">
+        update producttypeinfo
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="producttype != null and producttype != ''">producttype = #{producttype},</if>
+            <if test="code != null">code = #{code},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="specifiction != null">specifiction = #{specifiction},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="unitid != null">unitid = #{unitid},</if>
+            <if test="material != null">material = #{material},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where producttypeid = #{producttypeid}
+    </update>
+
+    <delete id="deleteProducttypeinfoByProducttypeid" parameterType="Long">
+        delete from producttypeinfo where producttypeid = #{producttypeid}
+    </delete>
+
+    <delete id="deleteProducttypeinfoByProducttypeids" parameterType="String">
+        delete from producttypeinfo where producttypeid in
+        <foreach item="producttypeid" collection="array" open="(" separator="," close=")">
+            #{producttypeid}
+        </foreach>
+    </delete>
+</mapper>

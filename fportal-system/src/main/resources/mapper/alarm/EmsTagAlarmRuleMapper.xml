@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsTagAlarmRuleMapper">
+    
+    <resultMap type="EmsTagAlarmRule" id="EmsTagAlarmRuleResult">
+        <result property="id"    column="id"    />
+        <result property="tagInfoId"    column="tag_info_id"    />
+        <result property="alarmLevel"    column="alarm_level"    />
+        <result property="ruleTypeId"    column="rule_type_id"    />
+        <result property="ruleVal"    column="rule_val"    />
+        <result property="llLimitVal"    column="ll_limit_val"    />
+        <result property="lLimitVal"    column="l_limit_val"    />
+        <result property="upLimitVal"    column="up_limit_val"    />
+        <result property="upUpLimitVal"    column="up_up_limit_val"    />
+        <result property="decimalPlace"    column="decimal_place"    />
+        <result property="ruleState"    column="rule_state"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="ruleDesc"    column="rule_desc"    />
+        <result property="tagId"    column="tag_id"    />
+        <result property="longName"    column="long_name"    />
+        <result property="tagDesc"    column="tag_desc"    />
+        <result property="dataType"    column="data_type"    />
+        <result property="tagSourceType"    column="tag_source_type"    />
+        <result property="parentId"    column="parent_id"    />
+    </resultMap>
+
+    <sql id="selectEmsTagAlarmRuleVo">
+        select tar.id, tar.tag_info_id, tar.alarm_level, tar.rule_type_id, tar.rule_val, tar.ll_limit_val, tar.l_limit_val, tar.up_limit_val, tar.up_up_limit_val, tar.decimal_place, tar.rule_state, tar.create_by, tar.create_time, tar.update_by, tar.update_time, tar.rule_desc,sti.tag_id,sti.long_name,sti.tag_desc,sti.data_type,sti.parent_id,sti.tag_source_type
+ from ems_tag_alarm_rule tar LEFT JOIN sys_tag_info sti on tar.tag_info_id=sti.id</sql>
+
+    <select id="selectEmsTagAlarmRuleList" parameterType="EmsTagAlarmRule" resultMap="EmsTagAlarmRuleResult">
+        <include refid="selectEmsTagAlarmRuleVo"/>
+        <where>  
+            <if test="tagInfoId != null "> and tar.tag_info_id = #{tagInfoId}</if>
+            <if test="alarmLevel != null "> and tar.alarm_level = #{alarmLevel}</if>
+            <if test="ruleTypeId != null "> and tar.rule_type_id = #{ruleTypeId}</if>
+            <if test="ruleState != null "> and tar.rule_state = #{ruleState}</if>
+            <if test="ruleDesc != null  and ruleDesc != ''"> and tar.rule_desc like concat('%', #{ruleDesc}, '%')</if>
+            <if test="longName != null  and longName != ''"> and (sti.long_name like concat('%', #{longName}, '%') or sti.tag_desc like concat('%', #{longName}, '%'))</if>
+            <if test="tagSourceType != null "> and  sti.tag_source_type = #{tagSourceType}</if>
+            <if test="parentIdOrTagId != null "> and  (sti.parent_id = #{parentIdOrTagId} or sti.tag_id= #{parentIdOrTagId})</if>
+            ${params.tagDataScope}
+        </where>
+    </select>
+    
+    <select id="selectEmsTagAlarmRuleById" parameterType="Long" resultMap="EmsTagAlarmRuleResult">
+        <include refid="selectEmsTagAlarmRuleVo"/>
+        where tar.tag_info_id = #{id}
+    </select>
+
+    <select id="selectEmsTagAlarmRuleByTagInfoId" parameterType="Long" resultMap="EmsTagAlarmRuleResult">
+        <include refid="selectEmsTagAlarmRuleVo"/>
+        where tar.tag_info_id = #{taginfoid}
+    </select>
+
+    <insert id="insertEmsTagAlarmRule" parameterType="EmsTagAlarmRule" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_tag_alarm_rule
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tagInfoId != null">tag_info_id,</if>
+            <if test="alarmLevel != null">alarm_level,</if>
+            <if test="ruleTypeId != null">rule_type_id,</if>
+            <if test="ruleVal != null">rule_val,</if>
+            <if test="llLimitVal != null">ll_limit_val,</if>
+            <if test="lLimitVal != null">l_limit_val,</if>
+            <if test="upLimitVal != null">up_limit_val,</if>
+            <if test="upUpLimitVal != null">up_up_limit_val,</if>
+            <if test="decimalPlace != null">decimal_place,</if>
+            <if test="ruleState != null">rule_state,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="ruleDesc != null and ruleDesc != ''">rule_desc,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tagInfoId != null">#{tagInfoId},</if>
+            <if test="alarmLevel != null">#{alarmLevel},</if>
+            <if test="ruleTypeId != null">#{ruleTypeId},</if>
+            <if test="ruleVal != null">#{ruleVal},</if>
+            <if test="llLimitVal != null">#{llLimitVal},</if>
+            <if test="lLimitVal != null">#{lLimitVal},</if>
+            <if test="upLimitVal != null">#{upLimitVal},</if>
+            <if test="upUpLimitVal != null">#{upUpLimitVal},</if>
+            <if test="decimalPlace != null">#{decimalPlace},</if>
+            <if test="ruleState != null">#{ruleState},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="ruleDesc != null and ruleDesc != ''">#{ruleDesc},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsTagAlarmRule" parameterType="EmsTagAlarmRule">
+        update ems_tag_alarm_rule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tagInfoId != null">tag_info_id = #{tagInfoId},</if>
+            <if test="alarmLevel != null">alarm_level = #{alarmLevel},</if>
+            <if test="ruleTypeId != null">rule_type_id = #{ruleTypeId},</if>
+            <if test="ruleVal != null">rule_val = #{ruleVal},</if>
+            <if test="llLimitVal != null">ll_limit_val = #{llLimitVal},</if>
+            <if test="lLimitVal != null">l_limit_val = #{lLimitVal},</if>
+            <if test="upLimitVal != null">up_limit_val = #{upLimitVal},</if>
+            <if test="upUpLimitVal != null">up_up_limit_val = #{upUpLimitVal},</if>
+            <if test="decimalPlace != null">decimal_place = #{decimalPlace},</if>
+            <if test="ruleState != null">rule_state = #{ruleState},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="ruleDesc != null and ruleDesc != ''">rule_desc = #{ruleDesc},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="updateUseStateByIds" parameterType="EmsTagAlarmRule">
+        update ems_tag_alarm_rule
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="ruleState != null">rule_state = #{ruleState},</if>
+        </trim>
+        where id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    <delete id="deleteEmsTagAlarmRuleById" parameterType="Long">
+        delete from ems_tag_alarm_rule where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsTagAlarmRuleByIds" parameterType="String">
+        delete from ems_tag_alarm_rule where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

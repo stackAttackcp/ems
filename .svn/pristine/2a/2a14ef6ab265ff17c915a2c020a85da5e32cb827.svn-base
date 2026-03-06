@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.TdvFileMapper">
+    
+    <resultMap type="TdvFile" id="TdvFileResult">
+        <result property="tdvFileId"    column="tdv_file_id"    />
+        <result property="fileUse"    column="file_use"    />
+        <result property="fileName"    column="file_name"    />
+        <result property="fileExtension"    column="file_extension"    />
+        <result property="filePath"    column="file_path"    />
+        <result property="uploadTime"    column="upload_time"    />
+        <result property="orderNum"    column="order_num"    />
+        <result property="status"    column="status"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectTdvFileVo">
+        select tdv_file_id, file_use, file_name, file_extension, file_path, upload_time, order_num, status, del_flag, create_by, create_time, update_by, update_time from tdv_file
+    </sql>
+
+    <select id="selectTdvFileList" parameterType="TdvFile" resultMap="TdvFileResult">
+        <include refid="selectTdvFileVo"/>
+        <where>  
+            <if test="fileUse != null "> and file_use = #{fileUse}</if>
+            <if test="fileName != null  and fileName != ''"> and file_name like concat('%', #{fileName}, '%')</if>
+            <if test="fileExtension != null  and fileExtension != ''"> and file_extension = #{fileExtension}</if>
+            <if test="filePath != null  and filePath != ''"> and file_path = #{filePath}</if>
+            <if test="uploadTime != null "> and upload_time = #{uploadTime}</if>
+            <if test="orderNum != null "> and order_num = #{orderNum}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+        </where>
+    </select>
+    
+    <select id="selectTdvFileByTdvFileId" parameterType="Long" resultMap="TdvFileResult">
+        <include refid="selectTdvFileVo"/>
+        where tdv_file_id = #{tdvFileId}
+    </select>
+
+    <insert id="insertTdvFile" parameterType="TdvFile" useGeneratedKeys="true" keyProperty="tdvFileId">
+        insert into tdv_file
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="fileUse != null">file_use,</if>
+            <if test="fileName != null">file_name,</if>
+            <if test="fileExtension != null">file_extension,</if>
+            <if test="filePath != null">file_path,</if>
+            <if test="uploadTime != null">upload_time,</if>
+            <if test="orderNum != null">order_num,</if>
+            <if test="status != null">status,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="fileUse != null">#{fileUse},</if>
+            <if test="fileName != null">#{fileName},</if>
+            <if test="fileExtension != null">#{fileExtension},</if>
+            <if test="filePath != null">#{filePath},</if>
+            <if test="uploadTime != null">#{uploadTime},</if>
+            <if test="orderNum != null">#{orderNum},</if>
+            <if test="status != null">#{status},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateTdvFile" parameterType="TdvFile">
+        update tdv_file
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fileUse != null">file_use = #{fileUse},</if>
+            <if test="fileName != null">file_name = #{fileName},</if>
+            <if test="fileExtension != null">file_extension = #{fileExtension},</if>
+            <if test="filePath != null">file_path = #{filePath},</if>
+            <if test="uploadTime != null">upload_time = #{uploadTime},</if>
+            <if test="orderNum != null">order_num = #{orderNum},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where tdv_file_id = #{tdvFileId}
+    </update>
+
+    <delete id="deleteTdvFileByTdvFileId" parameterType="Long">
+        delete from tdv_file where tdv_file_id = #{tdvFileId}
+    </delete>
+
+    <delete id="deleteTdvFileByTdvFileIds" parameterType="String">
+        delete from tdv_file where tdv_file_id in 
+        <foreach item="tdvFileId" collection="array" open="(" separator="," close=")">
+            #{tdvFileId}
+        </foreach>
+    </delete>
+</mapper>

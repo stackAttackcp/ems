@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/fportal.iml" filepath="$PROJECT_DIR$/fportal.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fportal-admin/fportal-admin.iml" filepath="$PROJECT_DIR$/fportal-admin/fportal-admin.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fportal-common/fportal-common.iml" filepath="$PROJECT_DIR$/fportal-common/fportal-common.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fportal-framework/fportal-framework.iml" filepath="$PROJECT_DIR$/fportal-framework/fportal-framework.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fportal-generator/fportal-generator.iml" filepath="$PROJECT_DIR$/fportal-generator/fportal-generator.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fportal-quartz/fportal-quartz.iml" filepath="$PROJECT_DIR$/fportal-quartz/fportal-quartz.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fportal-system/fportal-system.iml" filepath="$PROJECT_DIR$/fportal-system/fportal-system.iml" />
+    </modules>
+  </component>
+</project>

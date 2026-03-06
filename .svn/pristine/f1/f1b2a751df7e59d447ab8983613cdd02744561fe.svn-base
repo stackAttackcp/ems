@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysUploadFileMapper">
+    
+    <resultMap type="SysUploadFile" id="SysUploadFileResult">
+        <result property="id"    column="id"    />
+        <result property="busiClassId"    column="busi_class_id"    />
+        <result property="busiClass"    column="busi_class"    />
+        <result property="busiTypeId"    column="busi_type_id"    />
+        <result property="busiType"    column="busi_type"    />
+        <result property="busiNo"    column="busi_no"    />
+        <result property="busiId"    column="busi_id"    />
+        <result property="fileDetailType"    column="file_detail_type"    />
+        <result property="fileName"    column="file_name"    />
+        <result property="fileUrl"    column="file_url"    />
+        <result property="fileState"    column="file_state"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="originalFileName"    column="original_file_name"    />
+        <result property="commonTypeId"    column="common_type_id"    />
+    </resultMap>
+
+    <sql id="selectSysUploadFileVo">
+				select suf.id, suf.busi_class_id,bbc.busi_class, suf.busi_type_id, bbt.busi_type, suf.busi_no, suf.busi_id, suf.file_detail_type, suf.file_name, suf.file_url, suf.file_state, suf.create_by, suf.create_time, suf.update_by, suf.update_time,suf.original_file_name,suf.common_type_id from sys_upload_file suf
+				 left join sys_bill_busi_type bbt on suf.busi_type_id=bbt.id
+				  LEFT JOIN sys_bill_busi_class bbc on suf.busi_class_id=bbc.id</sql>
+
+    <select id="selectSysUploadFileList" parameterType="SysUploadFile" resultMap="SysUploadFileResult">
+        <include refid="selectSysUploadFileVo"/>
+        <where>  
+            <if test="busiClassId != null "> and suf.busi_class_id = #{busiClassId}</if>
+            <if test="busiTypeId != null "> and suf.busi_type_id = #{busiTypeId}</if>
+            <if test="busiNo != null  and busiNo != ''"> and suf.busi_no like concat('%', #{busiNo}, '%')</if>
+            <if test="busiId != null "> and suf.busi_id = #{busiId}</if>
+            <if test="fileDetailType != null  and fileDetailType != ''"> and suf.file_detail_type = #{fileDetailType}</if>
+            <if test="fileName != null  and fileName != ''"> and suf.file_name like concat('%', #{fileName}, '%')</if>
+            <if test="fileState != null "> and suf.file_state = #{fileState}</if>
+            <if test="commonTypeId != null "> and suf.common_type_id = #{commonTypeId}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysUploadFileById" parameterType="Long" resultMap="SysUploadFileResult">
+        <include refid="selectSysUploadFileVo"/>
+        where suf.id = #{id}
+    </select>
+
+    <insert id="insertSysUploadFile" parameterType="SysUploadFile" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_upload_file
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id,</if>
+            <if test="busiTypeId != null">busi_type_id,</if>
+            <if test="busiNo != null and busiNo != ''">busi_no,</if>
+            <if test="busiId != null">busi_id,</if>
+            <if test="fileDetailType != null and fileDetailType != ''">file_detail_type,</if>
+            <if test="fileName != null and fileName != ''">file_name,</if>
+            <if test="fileUrl != null and fileUrl != ''">file_url,</if>
+            <if test="fileState != null">file_state,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="originalFileName != null">original_file_name,</if>
+            <if test="commonTypeId != null">common_type_id,</if>
+               </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">#{busiClassId},</if>
+            <if test="busiTypeId != null">#{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">#{busiNo},</if>
+            <if test="busiId != null">#{busiId},</if>
+            <if test="fileDetailType != null and fileDetailType != ''">#{fileDetailType},</if>
+            <if test="fileName != null and fileName != ''">#{fileName},</if>
+            <if test="fileUrl != null and fileUrl != ''">#{fileUrl},</if>
+            <if test="fileState != null">#{fileState},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="originalFileName != null">#{originalFileName},</if>
+            <if test="commonTypeId != null">#{commonTypeId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysUploadFile" parameterType="SysUploadFile">
+        update sys_upload_file
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id = #{busiClassId},</if>
+            <if test="busiTypeId != null">busi_type_id = #{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">busi_no = #{busiNo},</if>
+            <if test="busiId != null">busi_id = #{busiId},</if>
+            <if test="fileDetailType != null and fileDetailType != ''">file_detail_type = #{fileDetailType},</if>
+            <if test="fileName != null and fileName != ''">file_name = #{fileName},</if>
+            <if test="fileUrl != null and fileUrl != ''">file_url = #{fileUrl},</if>
+            <if test="fileState != null">file_state = #{fileState},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="originalFileName != null">original_file_name = #{originalFileName},</if>
+            <if test="commonTypeId != null">common_type_id = #{commonTypeId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <update id="updateSysUploadFileStateByIds" parameterType="SysUploadFile">
+        update sys_upload_file
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="fileState != null">file_state = #{fileState},</if>
+        </trim>
+        where id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    <delete id="deleteSysUploadFileById" parameterType="Long">
+        delete from sys_upload_file where id = #{id}
+    </delete>
+
+    <delete id="deleteSysUploadFileByIds" parameterType="String">
+        delete from sys_upload_file where file_state=0 and id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

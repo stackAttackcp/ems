@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.LabCheckBillMapper">
+    
+    <resultMap type="LabCheckBill" id="LabCheckBillResult">
+        <result property="billId"    column="bill_id"    />
+        <result property="busiClassId"    column="busi_class_id"    />
+        <result property="busiTypeId"    column="busi_type_id"    />
+        <result property="busiNo"    column="busi_no"    />
+        <result property="orgid"    column="orgid"    />
+        <result property="billName"    column="bill_name"    />
+        <result property="checkBillNo"    column="check_bill_no"    />
+        <result property="billPerson"    column="bill_person"    />
+        <result property="billContent"    column="bill_content"    />
+        <result property="billStep"    column="bill_step"    />
+        <result property="satrtTime"    column="satrt_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="billState"    column="bill_state"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="orgName"    column="org_name"    />
+        <result property="busiClass"    column="busi_class"    />
+        <result property="busiType"    column="busi_type"    />
+    </resultMap>
+
+    <sql id="selectLabCheckBillVo">
+          select lcb.bill_id, lcb.busi_class_id, lcb.busi_type_id,lcb.busi_no, lcb.orgid, lcb.bill_name, lcb.check_bill_no, lcb.bill_person, lcb.bill_content, lcb.bill_step, lcb.satrt_time, lcb.end_time, lcb.bill_state, lcb.create_by, lcb.create_time, lcb.update_by, lcb.update_time,bbc.busi_class,bbt.busi_type,sd.dept_name org_name from lab_check_bill lcb
+		 LEFT JOIN sys_dept sd on lcb.orgid=sd.dept_id
+		 LEFT JOIN sys_bill_busi_class bbc on lcb.busi_class_id=bbc.id
+		 LEFT JOIN sys_bill_busi_type bbt on lcb.busi_type_id=bbt.id
+    </sql>
+
+    <select id="selectLabCheckBillList" parameterType="LabCheckBill" resultMap="LabCheckBillResult">
+        <include refid="selectLabCheckBillVo"/>
+        <where>
+            <if test="busiClassId != null "> and lcb.busi_class_id = #{busiClassId}</if>
+            <if test="busiTypeId != null "> and lcb.busi_type_id = #{busiTypeId}</if>
+            <if test="busiNo != null  and busiNo != ''"> and lcb.busi_no like concat('%', #{busiNo}, '%')</if>
+            <if test="orgid != null "> and lcb.orgid = #{orgid}</if>
+            <if test="billName != null  and billName != ''"> and lcb.bill_name like concat('%', #{billName}, '%')</if>
+            <if test="checkBillNo != null  and checkBillNo != ''"> and lcb.check_bill_no like concat('%', #{checkBillNo}, '%')</if>
+            <if test="billPerson != null  and billPerson != ''"> and lcb.bill_person like concat('%', #{billPerson}, '%')</if>
+            <if test="billContent != null  and billContent != ''"> and lcb.bill_content  like concat('%', #{billContent}, '%')</if>
+            <if test="billStep != null  and billStep != ''"> and lcb.bill_step =  like concat('%', #{billStep}, '%')</if>
+            <if test="satrtTimeRange != null and satrtTimeRange!=''"> and lcb.satrt_time >= #{satrtTimeRangeStart}  and #{satrtTimeRangeEnd}>= lcb.satrt_time</if>
+            <if test="endTimeRange != null and endTimeRange!=''"> and lcb.end_time >= #{endTimeRangeStart}  and #{endTimeRangeEnd}>= lcb.end_time</if>
+<!--            <if test="satrtTime != null "> and lcb.satrt_time = #{satrtTime}</if>-->
+<!--            <if test="endTime != null "> and lcb.end_time = #{endTime}</if>-->
+            <if test="billState != null "> and lcb.bill_state = #{billState}</if>
+        </where>
+        order by lcb.create_time desc
+    </select>
+    
+    <select id="selectLabCheckBillByBillId" parameterType="Long" resultMap="LabCheckBillResult">
+        <include refid="selectLabCheckBillVo"/>
+        where lcb.bill_id = #{billId}
+    </select>
+
+    <insert id="insertLabCheckBill" parameterType="LabCheckBill" useGeneratedKeys="true" keyProperty="billId">
+        insert into lab_check_bill
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id,</if>
+            <if test="busiTypeId != null">busi_type_id,</if>
+            <if test="busiNo != null and busiNo != ''">busi_no,</if>
+            <if test="orgid != null">orgid,</if>
+            <if test="billName != null and billName != ''">bill_name,</if>
+            <if test="checkBillNo != null and checkBillNo != ''">check_bill_no,</if>
+            <if test="billPerson != null">bill_person,</if>
+            <if test="billContent != null">bill_content,</if>
+            <if test="billStep != null">bill_step,</if>
+            <if test="satrtTime != null">satrt_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="billState != null">bill_state,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">#{busiClassId},</if>
+            <if test="busiTypeId != null">#{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">#{busiNo},</if>
+            <if test="orgid != null">#{orgid},</if>
+            <if test="billName != null and billName != ''">#{billName},</if>
+            <if test="checkBillNo != null and checkBillNo != ''">#{checkBillNo},</if>
+            <if test="billPerson != null">#{billPerson},</if>
+            <if test="billContent != null">#{billContent},</if>
+            <if test="billStep != null">#{billStep},</if>
+            <if test="satrtTime != null">#{satrtTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="billState != null">#{billState},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLabCheckBill" parameterType="LabCheckBill">
+        update lab_check_bill
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id = #{busiClassId},</if>
+            <if test="busiTypeId != null">busi_type_id = #{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">busi_no = #{busiNo},</if>
+            <if test="orgid != null">orgid = #{orgid},</if>
+            <if test="billName != null and billName != ''">bill_name = #{billName},</if>
+            <if test="checkBillNo != null and checkBillNo != ''">check_bill_no = #{checkBillNo},</if>
+            <if test="billPerson != null">bill_person = #{billPerson},</if>
+            <if test="billContent != null">bill_content = #{billContent},</if>
+            <if test="billStep != null">bill_step = #{billStep},</if>
+            <if test="satrtTime != null">satrt_time = #{satrtTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="billState != null">bill_state = #{billState},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where bill_id = #{billId}
+    </update>
+
+    <delete id="deleteLabCheckBillByBillId" parameterType="Long">
+        delete from lab_check_bill where bill_id = #{billId}
+    </delete>
+
+    <delete id="deleteLabCheckBillByBillIds" parameterType="String">
+        delete from lab_check_bill where bill_id in 
+        <foreach item="billId" collection="array" open="(" separator="," close=")">
+            #{billId}
+        </foreach>
+    </delete>
+</mapper>

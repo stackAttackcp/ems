@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsDeptproducttypesMapper">
+    
+    <resultMap type="EmsDeptproducttypes" id="EmsDeptproducttypesResult">
+        <result property="id"    column="id"    />
+        <result property="deptId"    column="dept_id"    />
+        <result property="producttypeId"    column="producttype_id"    />
+        <result property="isMainproudct"    column="is_mainproudct"    />
+        <result property="usestate"    column="usestate"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="productType"    column="productType"    />
+        <result property="deptName"    column="dept_name"    />
+    </resultMap>
+
+    <sql id="selectEmsDeptproducttypesVo">
+        select ed.id,ed.dept_id,ed.producttype_id,ed.is_mainproudct,ed.usestate,ed.create_by,ed.create_time,ed.update_by,ed.update_time,pt.ProductTypeModel as productType,dp.dept_name from ems_deptproducttypes ed
+        LEFT JOIN v_producttypeinfo pt on pt.Producttypeid=ed.producttype_id
+        LEFT JOIN sys_dept dp on dp.dept_id=ed.dept_id
+    </sql>
+
+    <select id="selectEmsDeptproducttypesList" parameterType="EmsDeptproducttypes" resultMap="EmsDeptproducttypesResult">
+        <include refid="selectEmsDeptproducttypesVo"/>
+        <where>  
+            <if test="deptId != null "> and ed.dept_id = #{deptId}</if>
+            <if test="producttypeId != null "> and ed.producttype_id = #{producttypeId}</if>
+            <if test="isMainproudct != null  and isMainproudct != ''"> and ed.is_mainproudct = #{isMainproudct}</if>
+            <if test="usestate != null  and usestate != ''"> and ed.usestate = #{usestate}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsDeptproducttypesById" parameterType="Long" resultMap="EmsDeptproducttypesResult">
+        <include refid="selectEmsDeptproducttypesVo"/>
+        where ed.id = #{id}
+    </select>
+
+    <insert id="insertEmsDeptproducttypes" parameterType="EmsDeptproducttypes" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_deptproducttypes
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="deptId != null">dept_id,</if>
+            <if test="producttypeId != null">producttype_id,</if>
+            <if test="isMainproudct != null">is_mainproudct,</if>
+            <if test="usestate != null">usestate,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="deptId != null">#{deptId},</if>
+            <if test="producttypeId != null">#{producttypeId},</if>
+            <if test="isMainproudct != null">#{isMainproudct},</if>
+            <if test="usestate != null">#{usestate},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsDeptproducttypes" parameterType="EmsDeptproducttypes">
+        update ems_deptproducttypes
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="deptId != null">dept_id = #{deptId},</if>
+            <if test="producttypeId != null">producttype_id = #{producttypeId},</if>
+            <if test="isMainproudct != null">is_mainproudct = #{isMainproudct},</if>
+            <if test="usestate != null">usestate = #{usestate},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsDeptproducttypesById" parameterType="Long">
+        delete from ems_deptproducttypes where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsDeptproducttypesByIds" parameterType="String">
+        delete from ems_deptproducttypes where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

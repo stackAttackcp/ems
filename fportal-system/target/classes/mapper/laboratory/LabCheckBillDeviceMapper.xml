@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.LabCheckBillDeviceMapper">
+    
+    <resultMap type="LabCheckBillDevice" id="LabCheckBillDeviceResult">
+        <result property="id"    column="id"    />
+        <result property="checkBillId"    column="check_bill_id"    />
+        <result property="deviceId"    column="device_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="deptName"   column="dept_name"   />
+        <result property="status"     column="status"      />
+        <result property="nodeClassId" column="node_class_id" />
+        <result property="nodeTypeId" column="node_type_id" />
+        <result property="nodeType" column="node_type" />
+    </resultMap>
+
+    <sql id="selectLabCheckBillDeviceVo">
+         select lcbd.id, lcbd.check_bill_id, lcbd.device_id, lcbd.create_by, lcbd.create_time, lcbd.update_by, lcbd.update_time,d.parent_id, d.ancestors, d.dept_name, d.order_num, d.leader, d.phone, d.email, d.status,d.node_class_id,d.node_type_id,nt.node_type
+from lab_check_bill_device lcbd
+ LEFT JOIN (select * from sys_dept where node_class_id=1003 and `status`=0) d on lcbd.device_id=d.dept_id
+ LEFT join sys_node_type nt on d.node_type_id=nt.node_type_id
+    </sql>
+
+    <select id="selectLabCheckBillDeviceList" parameterType="LabCheckBillDevice" resultMap="LabCheckBillDeviceResult">
+        <include refid="selectLabCheckBillDeviceVo"/>
+        <where>  
+            <if test="checkBillId != null "> and lcbd.check_bill_id = #{checkBillId}</if>
+            <if test="deviceId != null "> and lcbd.device_id = #{deviceId}</if>
+            <if test="deptName != null and deptName != ''">
+                AND d.dept_name like concat('%', #{deptName}, '%')
+            </if>
+            <if test="nodeTypeId != null and nodeTypeId != 0">
+                AND d.node_type_id = #{nodeTypeId}
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectLabCheckBillDeviceById" parameterType="Long" resultMap="LabCheckBillDeviceResult">
+        <include refid="selectLabCheckBillDeviceVo"/>
+        where lcbd.id = #{id}
+    </select>
+
+    <insert id="insertLabCheckBillDevice" parameterType="LabCheckBillDevice" useGeneratedKeys="true" keyProperty="id">
+        insert into lab_check_bill_device
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="checkBillId != null">check_bill_id,</if>
+            <if test="deviceId != null">device_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="checkBillId != null">#{checkBillId},</if>
+            <if test="deviceId != null">#{deviceId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLabCheckBillDevice" parameterType="LabCheckBillDevice">
+        update lab_check_bill_device
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="checkBillId != null">check_bill_id = #{checkBillId},</if>
+            <if test="deviceId != null">device_id = #{deviceId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLabCheckBillDeviceById" parameterType="Long">
+        delete from lab_check_bill_device where id = #{id}
+    </delete>
+
+    <delete id="deleteLabCheckBillDeviceByIds" parameterType="String">
+        delete from lab_check_bill_device where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

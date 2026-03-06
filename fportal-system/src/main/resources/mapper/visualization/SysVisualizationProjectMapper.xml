@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysVisualizationProjectMapper">
+    
+    <resultMap type="SysVisualizationProject" id="SysVisualizationProjectResult">
+        <result property="projectId"    column="project_id"    />
+        <result property="busiClassId"    column="busi_class_id"    />
+        <result property="busiTypeId"    column="busi_type_id"    />
+        <result property="busiNo"    column="busi_no"    />
+        <result property="projectName"    column="project_name"    />
+        <result property="projectState"    column="project_state"    />
+        <result property="initWidth"    column="init_width"    />
+        <result property="initHeight"    column="init_height"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSysVisualizationProjectVo">
+        select project_id, busi_class_id, busi_type_id, busi_no, project_name, project_state, init_width, init_height, create_by, create_time, update_by, update_time from sys_visualization_project
+    </sql>
+
+    <select id="selectSysVisualizationProjectList" parameterType="SysVisualizationProject" resultMap="SysVisualizationProjectResult">
+        <include refid="selectSysVisualizationProjectVo"/>
+        <where>  
+            <if test="busiClassId != null "> and busi_class_id = #{busiClassId}</if>
+            <if test="busiTypeId != null "> and busi_type_id = #{busiTypeId}</if>
+            <if test="busiNo != null  and busiNo != ''"> and busi_no = #{busiNo}</if>
+            <if test="projectName != null  and projectName != ''"> and project_name like concat('%', #{projectName}, '%')</if>
+            <if test="projectState != null "> and project_state = #{projectState}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysVisualizationProjectByProjectId" parameterType="Long" resultMap="SysVisualizationProjectResult">
+        <include refid="selectSysVisualizationProjectVo"/>
+        where project_id = #{projectId}
+    </select>
+
+    <insert id="insertSysVisualizationProject" parameterType="SysVisualizationProject" useGeneratedKeys="true" keyProperty="projectId">
+        insert into sys_visualization_project
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id,</if>
+            <if test="busiTypeId != null">busi_type_id,</if>
+            <if test="busiNo != null and busiNo != ''">busi_no,</if>
+            <if test="projectName != null and projectName != ''">project_name,</if>
+            <if test="projectState != null">project_state,</if>
+            <if test="initWidth != null">init_width,</if>
+            <if test="initHeight != null">init_height,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">#{busiClassId},</if>
+            <if test="busiTypeId != null">#{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">#{busiNo},</if>
+            <if test="projectName != null and projectName != ''">#{projectName},</if>
+            <if test="projectState != null">#{projectState},</if>
+            <if test="initWidth != null">#{initWidth},</if>
+            <if test="initHeight != null">#{initHeight},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysVisualizationProject" parameterType="SysVisualizationProject">
+        update sys_visualization_project
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id = #{busiClassId},</if>
+            <if test="busiTypeId != null">busi_type_id = #{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">busi_no = #{busiNo},</if>
+            <if test="projectName != null and projectName != ''">project_name = #{projectName},</if>
+            <if test="projectState != null">project_state = #{projectState},</if>
+            <if test="initWidth != null">init_width = #{initWidth},</if>
+            <if test="initHeight != null">init_height = #{initHeight},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where project_id = #{projectId}
+    </update>
+
+    <delete id="deleteSysVisualizationProjectByProjectId" parameterType="Long">
+        delete from sys_visualization_project where project_id = #{projectId}
+    </delete>
+
+    <delete id="deleteSysVisualizationProjectByProjectIds" parameterType="String">
+        delete from sys_visualization_project where project_id in 
+        <foreach item="projectId" collection="array" open="(" separator="," close=")">
+            #{projectId}
+        </foreach>
+    </delete>
+</mapper>

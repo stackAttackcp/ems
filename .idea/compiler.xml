@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="fportal-quartz" />
+        <module name="fportal-system" />
+        <module name="fportal-common" />
+        <module name="fportal-framework" />
+        <module name="fportal-admin" />
+        <module name="fportal-generator" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="fportal" target="1.8" />
+      <module name="fportal-admin" target="1.8" />
+      <module name="fportal-common" target="1.8" />
+      <module name="fportal-framework" target="1.8" />
+      <module name="fportal-generator" target="1.8" />
+      <module name="fportal-quartz" target="1.8" />
+      <module name="fportal-system" target="1.8" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

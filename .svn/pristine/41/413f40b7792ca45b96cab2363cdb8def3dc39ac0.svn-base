@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsMeterenergymonthdataMapper">
+    
+    <resultMap type="EmsMeterenergymonthdata" id="EmsMeterenergymonthdataResult">
+        <result property="id"    column="id"    />
+        <result property="meterid"    column="meterid"    />
+        <result property="reportmonth"    column="reportmonth"    />
+        <result property="energyid"    column="energyid"    />
+        <result property="starttime"    column="starttime"    />
+        <result property="endtime"    column="endtime"    />
+        <result property="ratio"    column="ratio"    />
+        <result property="orgstartnumber"    column="orgstartnumber"    />
+        <result property="orgendnumber"    column="orgendnumber"    />
+        <result property="orgcorrectvalue"    column="orgcorrectvalue"    />
+        <result property="orgquantity"    column="orgquantity"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="unitid"    column="unitid"    />
+        <result property="datastate"    column="datastate"    />
+        <result property="stateremark"    column="stateremark"    />
+        <result property="autoacquired"    column="autoacquired"    />
+        <result property="iszero"    column="iszero"    />
+        <result property="zerotime"    column="zerotime"    />
+        <result property="islocked"    column="islocked"    />
+        <result property="lockedtime"    column="lockedtime"    />
+        <result property="modifyuserame"    column="modifyuserame"    />
+        <result property="modifytime"    column="modifytime"    />
+        <result property="issumcalc"    column="issumcalc"    />
+        <result property="sumcalctime"    column="sumcalctime"    />
+        <result property="datasource"    column="datasource"    />
+        <result property="metername"    column="metername"    />
+        <result property="energyname"    column="energyname"    />
+        <result property="unittype"    column="unittype"    />
+    </resultMap>
+
+    <sql id="selectEmsMeterenergymonthdataVo">
+        select m.id, m.meterid, m.reportmonth, m.energyid, m.starttime, m.endtime, m.ratio, m.orgstartnumber, m.orgendnumber, m.orgcorrectvalue, m.orgquantity, m.quantity, m.unitid, m.datastate, m.stateremark, m.autoacquired, m.iszero, m.zerotime, m.islocked, m.lockedtime, m.modifyuserame, m.modifytime, m.issumcalc, m.sumcalctime,m.datasource
+        ,em.metername,eeu.unittype,ee.energyname from ems_meterenergymonthdata m
+        LEFT JOIN ems_meters em on em.id=m.meterid
+        LEFT JOIN ems_energy_unit eeu on m.unitid=eeu.id
+        LEFT JOIN ems_energy ee on m.energyid=ee.id
+        LEFT JOIN (select * from  sys_node_type where node_class_id=1004) emt on (select metertypeid from ems_meters where id=m.meterid)=emt.node_type_id
+    </sql>
+
+    <select id="selectEmsMeterenergymonthdataList" parameterType="EmsMeterenergymonthdata" resultMap="EmsMeterenergymonthdataResult">
+        <include refid="selectEmsMeterenergymonthdataVo"/>
+        <where>  
+            <if test="meterid != null "> and m.meterid = #{meterid}</if>
+            <if test="metername != null  and metername != ''"> and em.metername like concat('%', #{metername}, '%')</if>
+            <if test="reportmonth != null "> and m.reportmonth = #{reportmonth}</if>
+            <if test="nodeTypeId != null "> and emt.node_type_id = #{nodeTypeId}</if>
+            <if test="energyid != null "> and m.energyid = #{energyid}</if>
+            <if test="datastate != null "> and m.datastate = #{datastate}</if>
+        </where>
+        ORDER BY reportmonth DESC
+    </select>
+    
+    <select id="selectEmsMeterenergymonthdataById" parameterType="Long" resultMap="EmsMeterenergymonthdataResult">
+        <include refid="selectEmsMeterenergymonthdataVo"/>
+        where m.id = #{id}
+    </select>
+
+    <insert id="insertEmsMeterenergymonthdata" parameterType="EmsMeterenergymonthdata" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_meterenergymonthdata
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="meterid != null">meterid,</if>
+            <if test="reportmonth != null">reportmonth,</if>
+            <if test="energyid != null">energyid,</if>
+            <if test="starttime != null">starttime,</if>
+            <if test="endtime != null">endtime,</if>
+            <if test="ratio != null">ratio,</if>
+            <if test="orgstartnumber != null">orgstartnumber,</if>
+            <if test="orgendnumber != null">orgendnumber,</if>
+            <if test="orgcorrectvalue != null">orgcorrectvalue,</if>
+            <if test="orgquantity != null">orgquantity,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="unitid != null">unitid,</if>
+            <if test="datastate != null">datastate,</if>
+            <if test="stateremark != null">stateremark,</if>
+            <if test="autoacquired != null">autoacquired,</if>
+            <if test="iszero != null">iszero,</if>
+            <if test="zerotime != null">zerotime,</if>
+            <if test="islocked != null">islocked,</if>
+            <if test="lockedtime != null">lockedtime,</if>
+            <if test="modifyuserame != null">modifyuserame,</if>
+            <if test="modifytime != null">modifytime,</if>
+            <if test="issumcalc != null">issumcalc,</if>
+            <if test="sumcalctime != null">sumcalctime,</if>
+            <if test="datasource != null">datasource,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="meterid != null">#{meterid},</if>
+            <if test="reportmonth != null">#{reportmonth},</if>
+            <if test="energyid != null">#{energyid},</if>
+            <if test="starttime != null">#{starttime},</if>
+            <if test="endtime != null">#{endtime},</if>
+            <if test="ratio != null">#{ratio},</if>
+            <if test="orgstartnumber != null">#{orgstartnumber},</if>
+            <if test="orgendnumber != null">#{orgendnumber},</if>
+            <if test="orgcorrectvalue != null">#{orgcorrectvalue},</if>
+            <if test="orgquantity != null">#{orgquantity},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="unitid != null">#{unitid},</if>
+            <if test="datastate != null">#{datastate},</if>
+            <if test="stateremark != null">#{stateremark},</if>
+            <if test="autoacquired != null">#{autoacquired},</if>
+            <if test="iszero != null">#{iszero},</if>
+            <if test="zerotime != null">#{zerotime},</if>
+            <if test="islocked != null">#{islocked},</if>
+            <if test="lockedtime != null">#{lockedtime},</if>
+            <if test="modifyuserame != null">#{modifyuserame},</if>
+            <if test="modifytime != null">#{modifytime},</if>
+            <if test="issumcalc != null">#{issumcalc},</if>
+            <if test="sumcalctime != null">#{sumcalctime},</if>
+            <if test="datasource != null">#{datasource},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsMeterenergymonthdata" parameterType="EmsMeterenergymonthdata">
+        update ems_meterenergymonthdata
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="meterid != null">meterid = #{meterid},</if>
+            <if test="reportmonth != null">reportmonth = #{reportmonth},</if>
+            <if test="energyid != null">energyid = #{energyid},</if>
+            <if test="starttime != null">starttime = #{starttime},</if>
+            <if test="endtime != null">endtime = #{endtime},</if>
+            <if test="ratio != null">ratio = #{ratio},</if>
+            <if test="orgstartnumber != null">orgstartnumber = #{orgstartnumber},</if>
+            <if test="orgendnumber != null">orgendnumber = #{orgendnumber},</if>
+            <if test="orgcorrectvalue != null">orgcorrectvalue = #{orgcorrectvalue},</if>
+            <if test="orgquantity != null">orgquantity = #{orgquantity},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="unitid != null">unitid = #{unitid},</if>
+            <if test="datastate != null">datastate = #{datastate},</if>
+            <if test="stateremark != null">stateremark = #{stateremark},</if>
+            <if test="autoacquired != null">autoacquired = #{autoacquired},</if>
+            <if test="iszero != null">iszero = #{iszero},</if>
+            <if test="zerotime != null">zerotime = #{zerotime},</if>
+            <if test="islocked != null">islocked = #{islocked},</if>
+            <if test="lockedtime != null">lockedtime = #{lockedtime},</if>
+            <if test="modifyuserame != null">modifyuserame = #{modifyuserame},</if>
+            <if test="modifytime != null">modifytime = #{modifytime},</if>
+            <if test="issumcalc != null">issumcalc = #{issumcalc},</if>
+            <if test="sumcalctime != null">sumcalctime = #{sumcalctime},</if>
+            <if test="datasource != null">datasource = #{datasource},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsMeterenergymonthdataById" parameterType="Long">
+        delete from ems_meterenergymonthdata where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsMeterenergymonthdataByIds" parameterType="String">
+        delete from ems_meterenergymonthdata where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

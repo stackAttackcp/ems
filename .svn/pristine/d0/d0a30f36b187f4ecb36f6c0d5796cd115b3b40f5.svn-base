@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.ThridPageGroupMapper">
+    
+    <resultMap type="ThridPageGroup" id="ThridPageGroupResult">
+        <result property="id"    column="id"    />
+        <result property="thridPageTypeId"    column="thrid_page_type_id"    />
+        <result property="groupName"    column="group_name"    />
+        <result property="groupCode"    column="group_code"    />
+        <result property="isReport"    column="is_report"    />
+    </resultMap>
+
+    <sql id="selectThridPageGroupVo">
+        select id, thrid_page_type_id, group_name, group_code, is_report from thrid_page_group
+    </sql>
+
+    <select id="selectThridPageGroupList" parameterType="ThridPageGroup" resultMap="ThridPageGroupResult">
+        <include refid="selectThridPageGroupVo"/>
+        <where>  
+            <if test="thridPageTypeId != null "> and thrid_page_type_id = #{thridPageTypeId}</if>
+            <if test="groupName != null  and groupName != ''"> and group_name like concat('%', #{groupName}, '%')</if>
+            <if test="groupCode != null  and groupCode != ''"> and group_code = #{groupCode}</if>
+            <if test="isReport != null "> and is_report = #{isReport}</if>
+        </where>
+    </select>
+    
+    <select id="selectThridPageGroupById" parameterType="Long" resultMap="ThridPageGroupResult">
+        <include refid="selectThridPageGroupVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectThridPageGroupByThridPageTypeId" parameterType="Integer" resultMap="ThridPageGroupResult">
+        <include refid="selectThridPageGroupVo"/>
+        where thrid_page_type_id = #{thridPageTypeId}
+    </select>
+    <insert id="insertThridPageGroup" parameterType="ThridPageGroup" useGeneratedKeys="true" keyProperty="id">
+        insert into thrid_page_group
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="thridPageTypeId != null">thrid_page_type_id,</if>
+            <if test="groupName != null">group_name,</if>
+            <if test="groupCode != null">group_code,</if>
+            <if test="isReport != null">is_report,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="thridPageTypeId != null">#{thridPageTypeId},</if>
+            <if test="groupName != null">#{groupName},</if>
+            <if test="groupCode != null">#{groupCode},</if>
+            <if test="isReport != null">#{isReport},</if>
+         </trim>
+    </insert>
+
+    <update id="updateThridPageGroup" parameterType="ThridPageGroup">
+        update thrid_page_group
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="thridPageTypeId != null">thrid_page_type_id = #{thridPageTypeId},</if>
+            <if test="groupName != null">group_name = #{groupName},</if>
+            <if test="groupCode != null">group_code = #{groupCode},</if>
+            <if test="isReport != null">is_report = #{isReport},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteThridPageGroupById" parameterType="Long">
+        delete from thrid_page_group where id = #{id}
+    </delete>
+
+    <delete id="deleteThridPageGroupByIds" parameterType="String">
+        delete from thrid_page_group where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

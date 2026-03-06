@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysTagGroupMapMapper">
+    
+    <resultMap type="SysTagGroupMap" id="SysTagGroupMapResult">
+        <result property="id"    column="id"    />
+        <result property="tagPermissionGroupId"    column="tag_permission_group_id"    />
+        <result property="tagInfoId"    column="tag_info_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="tagSourceType"    column="tag_source_type"    />
+        <result property="tagId"    column="tag_id"    />
+        <result property="tagSourceType"    column="tag_source_type"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="isNode"    column="is_node"    />
+    </resultMap>
+
+    <sql id="selectSysTagGroupMapVo">
+        select stgm.id, stgm.tag_permission_group_id, stgm.tag_info_id, stgm.create_by, stgm.create_time, stgm.update_by, stgm.update_time,sti.tag_id,sti.long_name,sti.tag_desc,sti.data_type,sti.parent_id,sti.is_node,sti.tag_source_type from sys_tag_group_map stgm
+LEFT JOIN sys_tag_info sti on stgm.tag_info_id=sti.id
+    </sql>
+
+    <select id="selectSysTagGroupMapList" parameterType="SysTagGroupMap" resultMap="SysTagGroupMapResult">
+        <include refid="selectSysTagGroupMapVo"/>
+        <where>  
+            <if test="tagPermissionGroupId != null "> and tag_permission_group_id = #{tagPermissionGroupId}</if>
+            <if test="tagInfoId != null "> and tag_info_id = #{tagInfoId}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysTagGroupMapById" parameterType="Long" resultMap="SysTagGroupMapResult">
+        <include refid="selectSysTagGroupMapVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSysTagGroupMap" parameterType="SysTagGroupMap" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_tag_group_map
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tagPermissionGroupId != null">tag_permission_group_id,</if>
+            <if test="tagInfoId != null">tag_info_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tagPermissionGroupId != null">#{tagPermissionGroupId},</if>
+            <if test="tagInfoId != null">#{tagInfoId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+    <insert id="insertSysTagGroupMapBatch">
+        insert into sys_tag_group_map(tag_permission_group_id, tag_info_id,create_time,create_by) values
+        <foreach item="item" index="index" collection="list" separator=",">
+            (#{item.tagPermissionGroupId},#{item.tagInfoId},#{item.createTime},#{item.createBy})
+        </foreach>
+    </insert>
+    <update id="updateSysTagGroupMap" parameterType="SysTagGroupMap">
+        update sys_tag_group_map
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tagPermissionGroupId != null">tag_permission_group_id = #{tagPermissionGroupId},</if>
+            <if test="tagInfoId != null">tag_info_id = #{tagInfoId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysTagGroupMapById" parameterType="Long">
+        delete from sys_tag_group_map where id = #{id}
+    </delete>
+
+    <delete id="deleteSysTagGroupMapByIds" parameterType="String">
+        delete from sys_tag_group_map where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.LabCheckBillEnergyMapper">
+    
+    <resultMap type="LabCheckBillEnergy" id="LabCheckBillEnergyResult">
+        <result property="id"    column="id"    />
+        <result property="checkBillId"    column="check_bill_id"    />
+        <result property="meterId"    column="meter_id"    />
+        <result property="energyId"    column="energy_id"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="ratio"    column="ratio"    />
+        <result property="startReading"    column="start_reading"    />
+        <result property="endReading"    column="end_reading"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="unitid"    column="unitid"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="metername"    column="metername"    />
+        <result property="energy"    column="energy"    />
+        <result property="unitname"    column="unitname"    />
+    </resultMap>
+
+    <sql id="selectLabCheckBillEnergyVo">
+       select lcbe.id,lcbe.check_bill_id,lcbe.meter_id,lcbe.energy_id,lcbe.start_time,lcbe.end_time,lcbe.ratio,lcbe.start_reading,lcbe.end_reading,lcbe.quantity,lcbe.unitid,lcbe.remark,lcbe.create_by,lcbe.create_time,lcbe.update_by,lcbe.update_time,em.metername,ee.energyname as energy,eeu.unittype as unitname from lab_check_bill_energy lcbe
+			LEFT JOIN  ems_meters em on lcbe.meter_id=em.id
+			LEFT JOIN ems_energy ee on lcbe.energy_id=ee.id
+      LEFT JOIN ems_energy_unit eeu on lcbe.unitid=eeu.id
+    </sql>
+
+    <select id="selectLabCheckBillEnergyList" parameterType="LabCheckBillEnergy" resultMap="LabCheckBillEnergyResult">
+        <include refid="selectLabCheckBillEnergyVo"/>
+        <where>  
+            <if test="checkBillId != null "> and lcbe.check_bill_id = #{checkBillId}</if>
+            <if test="meterId != null "> and lcbe.meter_id = #{meterId}</if>
+            <if test="energyId != null "> and lcbe.energy_id = #{energyId}</if>
+            <if test="startTime != null "> and lcbe.start_time = #{startTime}</if>
+            <if test="endTime != null "> and lcbe.end_time = #{endTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectLabCheckBillEnergyById" parameterType="Long" resultMap="LabCheckBillEnergyResult">
+        <include refid="selectLabCheckBillEnergyVo"/>
+        where lcbe.id = #{id}
+    </select>
+
+    <insert id="insertLabCheckBillEnergy" parameterType="LabCheckBillEnergy" useGeneratedKeys="true" keyProperty="id">
+        insert into lab_check_bill_energy
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="checkBillId != null">check_bill_id,</if>
+            <if test="meterId != null">meter_id,</if>
+            <if test="energyId != null">energy_id,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="ratio != null">ratio,</if>
+            <if test="startReading != null">start_reading,</if>
+            <if test="endReading != null">end_reading,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="unitid != null">unitid,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="checkBillId != null">#{checkBillId},</if>
+            <if test="meterId != null">#{meterId},</if>
+            <if test="energyId != null">#{energyId},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="ratio != null">#{ratio},</if>
+            <if test="startReading != null">#{startReading},</if>
+            <if test="endReading != null">#{endReading},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="unitid != null">#{unitid},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLabCheckBillEnergy" parameterType="LabCheckBillEnergy">
+        update lab_check_bill_energy
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="checkBillId != null">check_bill_id = #{checkBillId},</if>
+            <if test="meterId != null">meter_id = #{meterId},</if>
+            <if test="energyId != null">energy_id = #{energyId},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="ratio != null">ratio = #{ratio},</if>
+            <if test="startReading != null">start_reading = #{startReading},</if>
+            <if test="endReading != null">end_reading = #{endReading},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="unitid != null">unitid = #{unitid},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLabCheckBillEnergyById" parameterType="Long">
+        delete from lab_check_bill_energy where id = #{id}
+    </delete>
+
+    <delete id="deleteLabCheckBillEnergyByIds" parameterType="String">
+        delete from lab_check_bill_energy where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysBaseInfoMapper">
+    
+    <resultMap type="SysBaseInfo" id="SysBaseInfoResult">
+        <result property="id"    column="id"    />
+        <result property="busiClassId"    column="busi_class_id"    />
+        <result property="busiTypeId"    column="busi_type_id"    />
+        <result property="busiNo"    column="busi_no"    />
+        <result property="sysName"    column="sys_name"    />
+        <result property="sysDesc"    column="sys_desc"    />
+        <result property="useState"    column="use_state"    />
+        <result property="describeContent"    column="describe_content"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSysBaseInfoVo">
+        select id, busi_class_id, busi_type_id, busi_no, sys_name, sys_desc, use_state, cast(describe_content as char) as  describe_content, create_by, create_time, update_by, update_time from sys_base_info
+    </sql>
+
+    <select id="selectSysBaseInfoList" parameterType="SysBaseInfo" resultMap="SysBaseInfoResult">
+        <include refid="selectSysBaseInfoVo"/>
+        <where>  
+            <if test="busiClassId != null "> and busi_class_id = #{busiClassId}</if>
+            <if test="busiTypeId != null "> and busi_type_id = #{busiTypeId}</if>
+            <if test="busiNo != null  and busiNo != ''"> and busi_no = #{busiNo}</if>
+            <if test="sysName != null  and sysName != ''"> and sys_name like concat('%', #{sysName}, '%')</if>
+            <if test="useState != null "> and use_state = #{useState}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysBaseInfoById" parameterType="Long" resultMap="SysBaseInfoResult">
+        <include refid="selectSysBaseInfoVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSysBaseInfo" parameterType="SysBaseInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_base_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id,</if>
+            <if test="busiTypeId != null">busi_type_id,</if>
+            <if test="busiNo != null and busiNo != ''">busi_no,</if>
+            <if test="sysName != null and sysName != ''">sys_name,</if>
+            <if test="sysDesc != null">sys_desc,</if>
+            <if test="useState != null">use_state,</if>
+            <if test="describeContent != null">describe_content,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="busiClassId != null">#{busiClassId},</if>
+            <if test="busiTypeId != null">#{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">#{busiNo},</if>
+            <if test="sysName != null and sysName != ''">#{sysName},</if>
+            <if test="sysDesc != null">#{sysDesc},</if>
+            <if test="useState != null">#{useState},</if>
+            <if test="describeContent != null">#{describeContent},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysBaseInfo" parameterType="SysBaseInfo">
+        update sys_base_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id = #{busiClassId},</if>
+            <if test="busiTypeId != null">busi_type_id = #{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">busi_no = #{busiNo},</if>
+            <if test="sysName != null and sysName != ''">sys_name = #{sysName},</if>
+            <if test="sysDesc != null">sys_desc = #{sysDesc},</if>
+            <if test="useState != null">use_state = #{useState},</if>
+            <if test="describeContent != null">describe_content = #{describeContent},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="updateSysBaseInfoBase" parameterType="SysBaseInfo">
+        update sys_base_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id = #{busiClassId},</if>
+            <if test="busiTypeId != null">busi_type_id = #{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">busi_no = #{busiNo},</if>
+            <if test="sysName != null and sysName != ''">sys_name = #{sysName},</if>
+            <if test="sysDesc != null">sys_desc = #{sysDesc},</if>
+<!--            <if test="useState != null">use_state = #{useState},</if>-->
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="updateSysBaseInfoBrief" parameterType="SysBaseInfo">
+        update sys_base_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="busiClassId != null">busi_class_id = #{busiClassId},</if>
+            <if test="busiTypeId != null">busi_type_id = #{busiTypeId},</if>
+            <if test="busiNo != null and busiNo != ''">busi_no = #{busiNo},</if>
+<!--            <if test="useState != null">use_state = #{useState},</if>-->
+            <if test="describeContent != null">describe_content = #{describeContent},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <delete id="deleteSysBaseInfoById" parameterType="Long">
+        delete from sys_base_info where id = #{id}
+    </delete>
+
+    <delete id="deleteSysBaseInfoByIds" parameterType="String">
+        delete from sys_base_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

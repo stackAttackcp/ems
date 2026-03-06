@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysBillBusiClassMapper">
+    
+    <resultMap type="SysBillBusiClass" id="SysBillBusiClassResult">
+        <result property="id"    column="id"    />
+        <result property="busiClass"    column="busi_class"    />
+        <result property="busiCode"    column="busi_code"    />
+        <result property="busiDesc"    column="busi_desc"    />
+        <result property="orderNum"    column="order_num"    />
+        <result property="inUse"    column="in_use"    />
+        <result property="allowUpload"    column="allow_upload"    />
+        <result property="uploadFileTypes"    column="upload_file_types"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSysBillBusiClassVo">
+        select id, busi_class, busi_code, busi_desc, order_num, in_use, allow_upload, upload_file_types, remark, create_by, create_time, update_by, update_time from sys_bill_busi_class
+    </sql>
+
+    <select id="selectSysBillBusiClassList" parameterType="SysBillBusiClass" resultMap="SysBillBusiClassResult">
+        <include refid="selectSysBillBusiClassVo"/>
+        <where>  
+            <if test="busiClass != null  and busiClass != ''"> and busi_class like concat('%', #{busiClass}, '%')</if>
+            <if test="busiCode != null  and busiCode != ''"> and busi_code like concat('%', #{busiCode}, '%')</if>
+            <if test="inUse != null "> and in_use = #{inUse}</if>
+            <if test="allowUpload != null "> and allow_upload = #{allowUpload}</if>
+            <if test="uploadFileTypes != null  and uploadFileTypes != ''"> and upload_file_types like concat('%', #{uploadFileTypes}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectSysBillBusiClassById" parameterType="Long" resultMap="SysBillBusiClassResult">
+        <include refid="selectSysBillBusiClassVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSysBillBusiClass" parameterType="SysBillBusiClass" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_bill_busi_class
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="busiClass != null and busiClass != ''">busi_class,</if>
+            <if test="busiCode != null and busiCode != ''">busi_code,</if>
+            <if test="busiDesc != null">busi_desc,</if>
+            <if test="orderNum != null">order_num,</if>
+            <if test="inUse != null">in_use,</if>
+            <if test="allowUpload != null">allow_upload,</if>
+            <if test="uploadFileTypes != null">upload_file_types,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="busiClass != null and busiClass != ''">#{busiClass},</if>
+            <if test="busiCode != null and busiCode != ''">#{busiCode},</if>
+            <if test="busiDesc != null">#{busiDesc},</if>
+            <if test="orderNum != null">#{orderNum},</if>
+            <if test="inUse != null">#{inUse},</if>
+            <if test="allowUpload != null">#{allowUpload},</if>
+            <if test="uploadFileTypes != null">#{uploadFileTypes},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysBillBusiClass" parameterType="SysBillBusiClass">
+        update sys_bill_busi_class
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="busiClass != null and busiClass != ''">busi_class = #{busiClass},</if>
+            <if test="busiCode != null and busiCode != ''">busi_code = #{busiCode},</if>
+            <if test="busiDesc != null">busi_desc = #{busiDesc},</if>
+            <if test="orderNum != null">order_num = #{orderNum},</if>
+            <if test="inUse != null">in_use = #{inUse},</if>
+            <if test="allowUpload != null">allow_upload = #{allowUpload},</if>
+            <if test="uploadFileTypes != null">upload_file_types = #{uploadFileTypes},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysBillBusiClassById" parameterType="Long">
+        delete from sys_bill_busi_class where id = #{id}
+    </delete>
+
+    <delete id="deleteSysBillBusiClassByIds" parameterType="String">
+        delete from sys_bill_busi_class where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

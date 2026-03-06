@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysNoticeUserMapper">
+    
+    <resultMap type="SysNoticeUser" id="SysNoticeUserResult">
+        <result property="id"    column="id"    />
+        <result property="noticeId"    column="notice_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="createDay"    column="create_day"    />
+        <result property="messageState"    column="message_state"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="readTime"    column="read_time"    />
+        <result property="readBy"    column="read_by"    />
+        <result property="publishTime"    column="publish_time"    />
+        <result property="userName"    column="user_name"    />
+        <result property="nickName"    column="nick_name"    />
+    </resultMap>
+
+    <sql id="selectSysNoticeUserVo">
+     select snu.id, snu.notice_id, snu.user_id, snu.create_day, snu.message_state, snu.create_by, snu.create_time, snu.update_by, snu.update_time, snu.read_time, snu.read_by, snu.publish_time,su.user_name,su.nick_name from sys_notice_user snu
+LEFT JOIN sys_user su on snu.user_id=su.user_id
+    </sql>
+
+    <select id="selectSysNoticeUserList" parameterType="SysNoticeUser" resultMap="SysNoticeUserResult">
+        <include refid="selectSysNoticeUserVo"/>
+        <where>  
+            <if test="noticeId != null "> and snu.notice_id = #{noticeId}</if>
+            <if test="userId != null "> and snu.user_id = #{userId}</if>
+            <if test="createDay != null "> and snu.create_day = #{createDay}</if>
+            <if test="messageState != null  and messageState != ''"> and snu.message_state = #{messageState}</if>
+            <if test="readTime != null "> and snu.read_time = #{readTime}</if>
+            <if test="publishTime != null "> and snu.publish_time = #{publishTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysNoticeUserById" parameterType="Long" resultMap="SysNoticeUserResult">
+        <include refid="selectSysNoticeUserVo"/>
+        where snu.id = #{id}
+    </select>
+
+    <insert id="insertSysNoticeUser" parameterType="SysNoticeUser" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_notice_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="noticeId != null">notice_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="createDay != null">create_day,</if>
+            <if test="messageState != null and messageState != ''">message_state,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="readTime != null">read_time,</if>
+            <if test="readBy != null">read_by,</if>
+            <if test="publishTime != null">publish_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="noticeId != null">#{noticeId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="createDay != null">#{createDay},</if>
+            <if test="messageState != null and messageState != ''">#{messageState},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="readTime != null">#{readTime},</if>
+            <if test="readBy != null">#{readBy},</if>
+            <if test="publishTime != null">#{publishTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysNoticeUser" parameterType="SysNoticeUser">
+        update sys_notice_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="noticeId != null">notice_id = #{noticeId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="createDay != null">create_day = #{createDay},</if>
+            <if test="messageState != null and messageState != ''">message_state = #{messageState},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="readTime != null">read_time = #{readTime},</if>
+            <if test="readBy != null">read_by = #{readBy},</if>
+            <if test="publishTime != null">publish_time = #{publishTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysNoticeUserById" parameterType="Long">
+        delete from sys_notice_user where id = #{id}
+    </delete>
+
+    <delete id="deleteSysNoticeUserByIds" parameterType="String">
+        delete from sys_notice_user where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

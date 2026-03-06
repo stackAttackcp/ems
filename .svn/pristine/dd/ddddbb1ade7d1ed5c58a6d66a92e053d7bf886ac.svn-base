@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysVisualizationProjectTourNodeMapper">
+    
+    <resultMap type="SysVisualizationProjectTourNode" id="SysVisualizationProjectTourNodeResult">
+        <result property="id"    column="id"    />
+        <result property="tourId"    column="tour_id"    />
+        <result property="sceneId"    column="scene_id"    />
+        <result property="nodeName"    column="node_name"    />
+        <result property="remark"    column="remark"    />
+        <result property="nodeJson"    column="node_json"    />
+        <result property="tourSpeed"    column="tour_speed"    />
+        <result property="orderNo"    column="order_no"    />
+        <result property="nodeState"    column="node_state"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="projectId"    column="project_id"    />
+        <result property="tourName"    column="tour_name"    />
+        <result property="sceneName"    column="scene_name"    />
+        <result property="staySecond"    column="stay_second"    />
+    </resultMap>
+
+    <sql id="selectSysVisualizationProjectTourNodeVo">
+  select vptn.id, vptn.tour_id, vptn.scene_id, vptn.node_name, vptn.remark, vptn.node_json, vptn.tour_speed, vptn.order_no, vptn.node_state, vptn.create_by, vptn.create_time, vptn.update_by, vptn.update_time,vptn.stay_second, vpt.project_id,vpt.tour_name,vs.scene_name from sys_visualization_project_tour_node vptn
+  LEFT JOIN sys_visualization_project_tour vpt on vptn.tour_id=vpt.id
+	LEFT JOIN sys_visualization_scene vs on vptn.scene_id=vs.scene_id
+	</sql>
+
+    <select id="selectSysVisualizationProjectTourNodeList" parameterType="SysVisualizationProjectTourNode" resultMap="SysVisualizationProjectTourNodeResult">
+        <include refid="selectSysVisualizationProjectTourNodeVo"/>
+        <where>  
+            <if test="tourId != null "> and vptn.tour_id = #{tourId}</if>
+            <if test="sceneId != null "> and vptn.scene_id = #{sceneId}</if>
+            <if test="nodeName != null  and nodeName != ''"> and vptn.node_name like concat('%', #{nodeName}, '%')</if>
+            <if test="nodeState != null "> and vptn.node_state = #{nodeState}</if>
+        </where>
+        order by vptn.order_no
+    </select>
+    
+    <select id="selectSysVisualizationProjectTourNodeById" parameterType="Long" resultMap="SysVisualizationProjectTourNodeResult">
+        <include refid="selectSysVisualizationProjectTourNodeVo"/>
+        where vptn.id = #{id}
+    </select>
+    <select id="selectSysVisualizationProjectTourNodeByUI" parameterType="SysVisualizationProjectTourNode" resultMap="SysVisualizationProjectTourNodeResult">
+        <include refid="selectSysVisualizationProjectTourNodeVo"/>
+        where vptn.tour_id = #{tourId}  and vptn.scene_id = #{sceneId}  and vptn.node_name = #{nodeName}
+    </select>
+    <insert id="insertSysVisualizationProjectTourNode" parameterType="SysVisualizationProjectTourNode" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_visualization_project_tour_node
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tourId != null">tour_id,</if>
+            <if test="sceneId != null">scene_id,</if>
+            <if test="nodeName != null and nodeName != ''">node_name,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="nodeJson != null and nodeJson != ''">node_json,</if>
+            <if test="tourSpeed != null">tour_speed,</if>
+            <if test="orderNo != null">order_no,</if>
+            <if test="nodeState != null">node_state,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="staySecond != null">stay_second,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tourId != null">#{tourId},</if>
+            <if test="sceneId != null">#{sceneId},</if>
+            <if test="nodeName != null and nodeName != ''">#{nodeName},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="nodeJson != null and nodeJson != ''">#{nodeJson},</if>
+            <if test="tourSpeed != null">#{tourSpeed},</if>
+            <if test="orderNo != null">#{orderNo},</if>
+            <if test="nodeState != null">#{nodeState},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="staySecond != null">#{staySecond},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysVisualizationProjectTourNode" parameterType="SysVisualizationProjectTourNode">
+        update sys_visualization_project_tour_node
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tourId != null">tour_id = #{tourId},</if>
+            <if test="sceneId != null">scene_id = #{sceneId},</if>
+            <if test="nodeName != null and nodeName != ''">node_name = #{nodeName},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="nodeJson != null and nodeJson != ''">node_json = #{nodeJson},</if>
+            <if test="tourSpeed != null">tour_speed = #{tourSpeed},</if>
+            <if test="orderNo != null">order_no = #{orderNo},</if>
+            <if test="nodeState != null">node_state = #{nodeState},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="staySecond != null">stay_second = #{staySecond},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="updateSysVisualizationProjectTourNodeOrderNo" parameterType="SysVisualizationProjectTourNode">
+        update sys_visualization_project_tour_node
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderNo != null">order_no = #{orderNo},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <delete id="deleteSysVisualizationProjectTourNodeById" parameterType="Long">
+        delete from sys_visualization_project_tour_node where id = #{id}
+    </delete>
+
+    <delete id="deleteSysVisualizationProjectTourNodeByIds" parameterType="String">
+        delete from sys_visualization_project_tour_node where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

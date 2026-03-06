@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsNodeparamsMapper">
+    
+    <resultMap type="EmsNodeparams" id="EmsNodeparamsResult">
+        <result property="id"    column="id"    />
+        <result property="nodeid"    column="nodeid"    />
+        <result property="paramcode"    column="paramcode"    />
+        <result property="paramcaption"    column="paramcaption"    />
+        <result property="paramtype"    column="paramtype"    />
+        <result property="paramlongname"    column="paramlongname"    />
+        <result property="paramstate"    column="paramstate"    />
+        <result property="stateremark"    column="stateremark"    />
+        <result property="offlinechecklevel"    column="offlinechecklevel"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectEmsNodeparamsVo">
+        select id, nodeid, paramcode, paramcaption, paramtype, paramlongname, paramstate, stateremark, offlinechecklevel, create_by, create_time, update_by, update_time from ems_nodeparams
+    </sql>
+
+    <select id="selectEmsNodeparamsList" parameterType="EmsNodeparams" resultMap="EmsNodeparamsResult">
+        <include refid="selectEmsNodeparamsVo"/>
+        <where>  
+            <if test="nodeid != null "> and nodeid = #{nodeid}</if>
+            <if test="paramcode != null  and paramcode != ''"> and paramcode = #{paramcode}</if>
+            <if test="paramcaption != null  and paramcaption != ''"> and paramcaption = #{paramcaption}</if>
+            <if test="paramtype != null "> and paramtype = #{paramtype}</if>
+            <if test="paramlongname != null  and paramlongname != ''"> and paramlongname like concat('%', #{paramlongname}, '%')</if>
+            <if test="paramstate != null "> and paramstate = #{paramstate}</if>
+            <if test="stateremark != null  and stateremark != ''"> and stateremark = #{stateremark}</if>
+            <if test="offlinechecklevel != null "> and offlinechecklevel = #{offlinechecklevel}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsNodeparamsById" parameterType="Long" resultMap="EmsNodeparamsResult">
+        <include refid="selectEmsNodeparamsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertEmsNodeparams" parameterType="EmsNodeparams" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_nodeparams
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="nodeid != null">nodeid,</if>
+            <if test="paramcode != null and paramcode != ''">paramcode,</if>
+            <if test="paramcaption != null and paramcaption != ''">paramcaption,</if>
+            <if test="paramtype != null">paramtype,</if>
+            <if test="paramlongname != null and paramlongname != ''">paramlongname,</if>
+            <if test="paramstate != null">paramstate,</if>
+            <if test="stateremark != null">stateremark,</if>
+            <if test="offlinechecklevel != null">offlinechecklevel,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="nodeid != null">#{nodeid},</if>
+            <if test="paramcode != null and paramcode != ''">#{paramcode},</if>
+            <if test="paramcaption != null and paramcaption != ''">#{paramcaption},</if>
+            <if test="paramtype != null">#{paramtype},</if>
+            <if test="paramlongname != null and paramlongname != ''">#{paramlongname},</if>
+            <if test="paramstate != null">#{paramstate},</if>
+            <if test="stateremark != null">#{stateremark},</if>
+            <if test="offlinechecklevel != null">#{offlinechecklevel},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsNodeparams" parameterType="EmsNodeparams">
+        update ems_nodeparams
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nodeid != null">nodeid = #{nodeid},</if>
+            <if test="paramcode != null and paramcode != ''">paramcode = #{paramcode},</if>
+            <if test="paramcaption != null and paramcaption != ''">paramcaption = #{paramcaption},</if>
+            <if test="paramtype != null">paramtype = #{paramtype},</if>
+            <if test="paramlongname != null and paramlongname != ''">paramlongname = #{paramlongname},</if>
+            <if test="paramstate != null">paramstate = #{paramstate},</if>
+            <if test="stateremark != null">stateremark = #{stateremark},</if>
+            <if test="offlinechecklevel != null">offlinechecklevel = #{offlinechecklevel},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsNodeparamsById" parameterType="Long">
+        delete from ems_nodeparams where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsNodeparamsByIds" parameterType="String">
+        delete from ems_nodeparams where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

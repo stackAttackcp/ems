@@ -1,0 +1,13 @@
+com\fportal\generator\domain\GenTable.class
+com\fportal\generator\util\VelocityInitializer.class
+com\fportal\generator\util\VelocityUtils.class
+com\fportal\generator\mapper\GenTableColumnMapper.class
+com\fportal\generator\mapper\GenTableMapper.class
+com\fportal\generator\service\IGenTableService.class
+com\fportal\generator\service\GenTableColumnServiceImpl.class
+com\fportal\generator\controller\GenController.class
+com\fportal\generator\config\GenConfig.class
+com\fportal\generator\service\GenTableServiceImpl.class
+com\fportal\generator\domain\GenTableColumn.class
+com\fportal\generator\service\IGenTableColumnService.class
+com\fportal\generator\util\GenUtils.class

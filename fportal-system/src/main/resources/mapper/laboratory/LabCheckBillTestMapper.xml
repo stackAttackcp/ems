@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.LabCheckBillTestMapper">
+    
+    <resultMap type="LabCheckBillTest" id="LabCheckBillTestResult">
+        <result property="id"    column="id"    />
+        <result property="checkBillId"    column="check_bill_id"    />
+        <result property="thingTypeId"    column="thing_type_id"    />
+        <result property="thingName"    column="thing_name"    />
+        <result property="testItem"    column="test_item"    />
+        <result property="testValue"    column="test_value"    />
+        <result property="orderNum"    column="order_num"    />
+        <result property="testPerson"    column="test_person"    />
+        <result property="testTime"    column="test_time"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="checkBillNo"    column="check_bill_no"    />
+        <result property="busiNo"    column="busi_no"    />
+    </resultMap>
+
+    <sql id="selectLabCheckBillTestVo">
+       select  lcbt.id, lcbt.check_bill_id, lcbt.thing_type_id, lcbt.thing_name, lcbt.test_item, lcbt.test_value, lcbt.order_num, lcbt.test_person, lcbt.test_time, lcbt.remark, lcbt.create_by, lcbt.create_time, lcbt.update_by, lcbt.update_time,lcb.busi_no,lcb.check_bill_no from lab_check_bill_test  lcbt
+LEFT JOIN lab_check_bill lcb on lcbt.check_bill_id=lcb.bill_id
+     </sql>
+
+    <select id="selectLabCheckBillTestList" parameterType="LabCheckBillTest" resultMap="LabCheckBillTestResult">
+        <include refid="selectLabCheckBillTestVo"/>
+        <where>  
+            <if test="checkBillId != null "> and lcbt.check_bill_id = #{checkBillId}</if>
+            <if test="thingTypeId != null "> and lcbt.thing_type_id = #{thingTypeId}</if>
+            <if test="thingName != null  and thingName != ''"> and lcbt.thing_name like concat('%', #{thingName}, '%')</if>
+            <if test="testItem != null  and testItem != ''"> and lcbt.test_item like concat('%', #{testItem}, '%')</if>
+            <if test="testPerson != null  and testPerson != ''"> and lcbt.test_person = #{testPerson}</if>
+            <if test="testTime != null "> and lcbt.test_time = #{testTime}</if>
+            <if test="busiNo != null  and busiNo != ''"> and lcb.busi_no like concat('%', #{busiNo}, '%')</if>
+            <if test="checkBillNo != null  and checkBillNo != ''"> and lcb.check_bill_no like concat('%', #{checkBillNo}, '%')</if>
+            <if test="testTimeRange != null and testTimeRange!=''"> and lcbt.test_time >= #{testTimeRangeStart}  and #{testTimeRangeEnd}>= lcbt.test_time</if>
+        </where>
+    </select>
+    
+    <select id="selectLabCheckBillTestById" parameterType="Long" resultMap="LabCheckBillTestResult">
+        <include refid="selectLabCheckBillTestVo"/>
+        where lcbt.id = #{id}
+    </select>
+
+    <insert id="insertLabCheckBillTest" parameterType="LabCheckBillTest" useGeneratedKeys="true" keyProperty="id">
+        insert into lab_check_bill_test
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="checkBillId != null">check_bill_id,</if>
+            <if test="thingTypeId != null">thing_type_id,</if>
+            <if test="thingName != null and thingName != ''">thing_name,</if>
+            <if test="testItem != null and testItem != ''">test_item,</if>
+            <if test="testValue != null and testValue != ''">test_value,</if>
+            <if test="orderNum != null">order_num,</if>
+            <if test="testPerson != null and testPerson != ''">test_person,</if>
+            <if test="testTime != null">test_time,</if>
+            <if test="remark != null">remark,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="checkBillId != null">#{checkBillId},</if>
+            <if test="thingTypeId != null">#{thingTypeId},</if>
+            <if test="thingName != null and thingName != ''">#{thingName},</if>
+            <if test="testItem != null and testItem != ''">#{testItem},</if>
+            <if test="testValue != null and testValue != ''">#{testValue},</if>
+            <if test="orderNum != null">#{orderNum},</if>
+            <if test="testPerson != null and testPerson != ''">#{testPerson},</if>
+            <if test="testTime != null">#{testTime},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateLabCheckBillTest" parameterType="LabCheckBillTest">
+        update lab_check_bill_test
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="checkBillId != null">check_bill_id = #{checkBillId},</if>
+            <if test="thingTypeId != null">thing_type_id = #{thingTypeId},</if>
+            <if test="thingName != null and thingName != ''">thing_name = #{thingName},</if>
+            <if test="testItem != null and testItem != ''">test_item = #{testItem},</if>
+            <if test="testValue != null and testValue != ''">test_value = #{testValue},</if>
+            <if test="orderNum != null">order_num = #{orderNum},</if>
+            <if test="testPerson != null and testPerson != ''">test_person = #{testPerson},</if>
+            <if test="testTime != null">test_time = #{testTime},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteLabCheckBillTestById" parameterType="Long">
+        delete from lab_check_bill_test where id = #{id}
+    </delete>
+
+    <delete id="deleteLabCheckBillTestByIds" parameterType="String">
+        delete from lab_check_bill_test where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

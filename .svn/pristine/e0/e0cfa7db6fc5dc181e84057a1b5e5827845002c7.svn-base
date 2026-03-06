@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsCalctorenergymonthdataMapper">
+    
+    <resultMap type="EmsCalctorenergymonthdata" id="EmsCalctorenergymonthdataResult">
+        <result property="id"    column="id"    />
+        <result property="calctorid"    column="calctorid"    />
+        <result property="reportmonth"    column="reportmonth"    />
+        <result property="energyid"    column="energyid"    />
+        <result property="energyusetypeid"    column="energyusetypeid"    />
+        <result property="starttime"    column="starttime"    />
+        <result property="endtime"    column="endtime"    />
+        <result property="calcquantity"    column="calcquantity"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="unitid"    column="unitid"    />
+        <result property="datastate"    column="datastate"    />
+        <result property="stateremark"    column="stateremark"    />
+        <result property="islocked"    column="islocked"    />
+        <result property="lockedtime"    column="lockedtime"    />
+        <result property="modifyuserame"    column="modifyuserame"    />
+        <result property="modifytime"    column="modifytime"    />
+        <result property="isnormcalc"    column="isnormcalc"    />
+        <result property="normcalctime"    column="normcalctime"    />
+        <result property="datasource"    column="datasource"    />
+        <result property="isquotacalc"    column="isquotacalc"    />
+        <result property="deptName"    column="deptName"    />
+        <result property="energyname"    column="energyname"    />
+        <result property="energyusetype"    column="energyusetype"    />
+        <result property="unittype"    column="unittype"    />
+        <result property="energycoal"    column="energycoal"    />
+        <result property="coalQuantity"    column="coalQuantity"    />
+    </resultMap>
+
+    <sql id="selectEmsCalctorenergymonthdataVo">
+    select c.id, c.calctorid, c.reportmonth, c.energyid, c.energyusetypeid, c.starttime, c.endtime, c.calcquantity, c.quantity, c.unitid, c.datastate, c.stateremark, c.islocked, c.lockedtime, c.modifyuserame, c.modifytime, c.isnormcalc, c.normcalctime, c.datasource, c.isquotacalc,c.energycoal,c.energycoal*c.quantity as coalQuantity,
+        em.dept_name as deptName,eeu.energyusetype,ee.energyname,eu.unittype
+        from ems_calctorenergymonthdata c
+        LEFT JOIN sys_dept em on em.dept_id=c.calctorid
+        LEFT JOIN ems_energy_usetype eeu on c.energyusetypeid=eeu.id
+        LEFT JOIN ems_energy ee on c.energyid=ee.id
+        LEFT JOIN ems_energy_unit eu on c.unitid=eu.id
+    </sql>
+
+    <select id="selectEmsCalctorenergymonthdataList" parameterType="EmsCalctorenergymonthdata" resultMap="EmsCalctorenergymonthdataResult">
+        <include refid="selectEmsCalctorenergymonthdataVo"/>
+        <where>
+            <if test="calctorids != null ">
+            c.calctorid in
+            <foreach item="calctorid" collection="calctorids" open="(" separator="," close=")">
+                #{calctorid}
+            </foreach>
+            </if>
+            <if test="calctorid != null  and calctorid != ''"> and c.calctorid = #{calctorid}</if>
+            <if test="reportmonth != null "> and c.reportmonth = #{reportmonth}</if>
+            <if test="energyid != null  and energyid != ''"> and c.energyid = #{energyid}</if>
+            <if test="energyids != null ">
+                and  c.energyid in
+                <foreach item="energyid" collection="energyids" open="(" separator="," close=")">
+                    #{energyid}
+                </foreach>
+            </if>
+            <if test="energyusetypeid != null  and energyusetypeid != ''"> and c.energyusetypeid = #{energyusetypeid}</if>
+            <if test="datastate != null "> and c.datastate = #{datastate}</if>
+            <if test="reportmonthstart != null "> and c.reportmonth >= #{reportmonthstart}</if>
+            <if test="reportmonthend != null "> and #{reportmonthend} >=c.reportmonth  </if>
+        </where>
+        ORDER BY reportmonth DESC
+    </select>
+    
+    <select id="selectEmsCalctorenergymonthdataById" parameterType="Long" resultMap="EmsCalctorenergymonthdataResult">
+        <include refid="selectEmsCalctorenergymonthdataVo"/>
+        where c.id = #{id}
+    </select>
+
+    <sql id="selectEmsMeterenergymonthdataVo">
+        SELECT
+	m.calctorid,m.energyusetypeid,m.meterid,m.metername,m.energyid,m.formulatype,m.formularatio,
+	e.id,e.reportmonth,e.ratio,e.starttime,e.endtime,e.orgstartnumber,e.orgendnumber,e.orgcorrectvalue,e.orgquantity,e.quantity,e.datastate,e.autoacquired,e.iszero,e.islocked,e.modifyuserame,e.modifytime
+	,eeu.unittype,ee.energyname,e.lockedtime,e.sumcalctime,e.zerotime,e.issumcalc,e.stateremark
+    FROM
+	v_ems_calctorenergymetermaps m
+	LEFT JOIN ems_meterenergymonthdata e ON m.meterid = e.meterid
+	 LEFT JOIN ems_meters em on em.id=m.meterid
+        LEFT JOIN ems_energy_unit eeu on e.unitid=eeu.id
+        LEFT JOIN ems_energy ee on m.energyid=ee.id
+    </sql>
+    <select id="selectEmsMeterenergymonthdataList"
+            resultType="com.fportal.system.domain.VEmsCalctorenergymetermaps">
+        <include refid="selectEmsMeterenergymonthdataVo"/>
+        <where>
+            <if test="calctorid != null  and calctorid != ''"> and m.calctorid = #{calctorid}</if>
+            <if test="reportmonth != null "> and e.reportmonth = #{reportmonth}</if>
+            <if test="energyid != null  and energyid != ''"> and m.energyid = #{energyid}</if>
+            <if test="energyusetypeid != null  and energyusetypeid != ''"> and m.energyusetypeid = #{energyusetypeid}</if>
+        </where>
+    </select>
+    <select id="selectEmsCalctorenergymonthdataList1"
+            resultType="com.fportal.system.domain.EmsCalctorenergymonthdata">
+        <include refid="selectEmsCalctorenergymonthdataVo"/>
+        <where>
+            <if test="calctorids != null ">
+                c.calctorid in
+                <foreach item="calctorid" collection="calctorids" open="(" separator="," close=")">
+                    #{calctorid}
+                </foreach>
+            </if>
+            <if test="calctorid != null  and calctorid != ''"> and c.calctorid = #{calctorid}</if>
+            <if test="reportmonth != null "> and c.reportmonth = #{reportmonth}</if>
+            <if test="energyids != null ">
+            and  c.energyid in
+            <foreach item="energyid" collection="energyids" open="(" separator="," close=")">
+                #{energyid}
+            </foreach>
+            </if>
+            <if test="energyid != null  and energyid != ''"> and c.energyid = #{energyid}</if>
+            <if test="energyusetypeid != null  and energyusetypeid != ''"> and c.energyusetypeid = #{energyusetypeid}</if>
+            <if test="reportmonthstart != null "> and c.reportmonth >= #{reportmonthstart}</if>
+            <if test="reportmonthend != null "> and #{reportmonthend} >=c.reportmonth  </if>
+        </where>
+        ORDER BY reportmonth DESC
+    </select>
+
+    <insert id="insertEmsCalctorenergymonthdata" parameterType="EmsCalctorenergymonthdata" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_calctorenergymonthdata
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="calctorid != null">calctorid,</if>
+            <if test="reportmonth != null">reportmonth,</if>
+            <if test="energyid != null and energyid != ''">energyid,</if>
+            <if test="energyusetypeid != null and energyusetypeid != ''">energyusetypeid,</if>
+            <if test="starttime != null">starttime,</if>
+            <if test="endtime != null">endtime,</if>
+            <if test="calcquantity != null">calcquantity,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="unitid != null">unitid,</if>
+            <if test="datastate != null">datastate,</if>
+            <if test="stateremark != null">stateremark,</if>
+            <if test="islocked != null">islocked,</if>
+            <if test="lockedtime != null">lockedtime,</if>
+            <if test="modifyuserame != null">modifyuserame,</if>
+            <if test="modifytime != null">modifytime,</if>
+            <if test="isnormcalc != null">isnormcalc,</if>
+            <if test="normcalctime != null">normcalctime,</if>
+            <if test="datasource != null">datasource,</if>
+            <if test="isquotacalc != null">isquotacalc,</if>
+            <if test="energycoal != null">energycoal,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="calctorid != null">#{calctorid},</if>
+            <if test="reportmonth != null">#{reportmonth},</if>
+            <if test="energyid != null and energyid != ''">#{energyid},</if>
+            <if test="energyusetypeid != null and energyusetypeid != ''">#{energyusetypeid},</if>
+            <if test="starttime != null">#{starttime},</if>
+            <if test="endtime != null">#{endtime},</if>
+            <if test="calcquantity != null">#{calcquantity},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="unitid != null">#{unitid},</if>
+            <if test="datastate != null">#{datastate},</if>
+            <if test="stateremark != null">#{stateremark},</if>
+            <if test="islocked != null">#{islocked},</if>
+            <if test="lockedtime != null">#{lockedtime},</if>
+            <if test="modifyuserame != null">#{modifyuserame},</if>
+            <if test="modifytime != null">#{modifytime},</if>
+            <if test="isnormcalc != null">#{isnormcalc},</if>
+            <if test="normcalctime != null">#{normcalctime},</if>
+            <if test="datasource != null">#{datasource},</if>
+            <if test="isquotacalc != null">#{isquotacalc},</if>
+            <if test="energycoal != null">#{energycoal},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsCalctorenergymonthdata" parameterType="EmsCalctorenergymonthdata">
+        update ems_calctorenergymonthdata
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="calctorid != null">calctorid = #{calctorid},</if>
+            <if test="reportmonth != null">reportmonth = #{reportmonth},</if>
+            <if test="energyid != null and energyid != ''">energyid = #{energyid},</if>
+            <if test="energyusetypeid != null and energyusetypeid != ''">energyusetypeid = #{energyusetypeid},</if>
+            <if test="starttime != null">starttime = #{starttime},</if>
+            <if test="endtime != null">endtime = #{endtime},</if>
+            <if test="calcquantity != null">calcquantity = #{calcquantity},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="unitid != null">unitid = #{unitid},</if>
+            <if test="datastate != null">datastate = #{datastate},</if>
+            <if test="stateremark != null">stateremark = #{stateremark},</if>
+            <if test="islocked != null">islocked = #{islocked},</if>
+            <if test="lockedtime != null">lockedtime = #{lockedtime},</if>
+            <if test="modifyuserame != null">modifyuserame = #{modifyuserame},</if>
+            <if test="modifytime != null">modifytime = #{modifytime},</if>
+            <if test="isnormcalc != null">isnormcalc = #{isnormcalc},</if>
+            <if test="normcalctime != null">normcalctime = #{normcalctime},</if>
+            <if test="datasource != null">datasource = #{datasource},</if>
+            <if test="isquotacalc != null">isquotacalc = #{isquotacalc},</if>
+            <if test="energycoal != null">energycoal = #{energycoal},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsCalctorenergymonthdataById" parameterType="Long">
+        delete from ems_calctorenergymonthdata where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsCalctorenergymonthdataByIds" parameterType="String">
+        delete from ems_calctorenergymonthdata where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

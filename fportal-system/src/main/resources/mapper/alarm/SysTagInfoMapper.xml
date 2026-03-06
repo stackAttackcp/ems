@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysTagInfoMapper">
+    
+    <resultMap type="SysTagInfo" id="SysTagInfoResult">
+        <result property="id"    column="id"    />
+        <result property="tagSourceType"    column="tag_source_type"    />
+        <result property="tagId"    column="tag_id"    />
+        <result property="longName"    column="long_name"    />
+        <result property="tagDesc"    column="tag_desc"    />
+        <result property="parentId"    column="parent_id"    />
+        <result property="isNode"    column="is_node"    />
+        <result property="useState"    column="use_state"    />
+        <result property="sourceTagState"    column="source_tag_state"    />
+        <result property="refreshTime"    column="refresh_time"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="dataType"    column="data_type"    />
+    </resultMap>
+
+    <sql id="selectSysTagInfoVo">
+            select sti.id, sti.tag_source_type, sti.tag_id, sti.long_name, sti.tag_desc, sti.parent_id, sti.is_node, sti.use_state, sti.source_tag_state, sti.refresh_time, sti.create_by, sti.create_time, sti.update_by, sti.update_time, sti.data_type
+            from sys_tag_info sti</sql>
+
+    <select id="selectSysTagInfoList" parameterType="SysTagInfo" resultMap="SysTagInfoResult">
+        <include refid="selectSysTagInfoVo"/>
+        <where>  
+            <if test="tagSourceType != null "> and sti.tag_source_type = #{tagSourceType}</if>
+            <if test="tagId != null "> and sti.tag_id = #{tagId}</if>
+            <if test="longName != null  and longName != ''"> and sti.long_name like concat('%', #{longName}, '%')</if>
+            <if test="tagDesc != null  and tagDesc != ''"> and sti.tag_desc like concat('%', #{tagDesc}, '%')</if>
+            <if test="parentId != null "> and sti.parent_id = #{parentId}</if>
+            <if test="isNode != null "> and sti.is_node = #{isNode}</if>
+            <if test="useState != null "> and sti.use_state = #{useState}</if>
+            <if test="sourceTagState != null "> and sti.source_tag_state = #{sourceTagState}</if>
+            <if test="dataType != null "> and sti.data_type = #{dataType}</if>
+            <if test="parentIdOrTagId != null "> and (sti.parent_id = #{parentIdOrTagId} or sti.tag_id = #{parentIdOrTagId})</if>
+        </where>
+    </select>
+    <select id="selectSysTagInfoListPermission" parameterType="SysTagInfo" resultMap="SysTagInfoResult">
+        <include refid="selectSysTagInfoVo"/>
+        <where>
+            <if test="tagSourceType != null "> and sti.tag_source_type = #{tagSourceType}</if>
+            <if test="tagId != null "> and sti.tag_id = #{tagId}</if>
+            <if test="longName != null  and longName != ''"> and sti.long_name like concat('%', #{longName}, '%')</if>
+            <if test="tagDesc != null  and tagDesc != ''"> and sti.tag_desc like concat('%', #{tagDesc}, '%')</if>
+            <if test="parentId != null "> and sti.parent_id = #{parentId}</if>
+            <if test="isNode != null "> and sti.is_node = #{isNode}</if>
+            <if test="useState != null "> and sti.use_state = #{useState}</if>
+            <if test="sourceTagState != null "> and sti.source_tag_state = #{sourceTagState}</if>
+            <if test="dataType != null "> and sti.data_type = #{dataType}</if>
+            <if test="parentIdOrTagId != null "> and (sti.parent_id = #{parentIdOrTagId} or sti.tag_id = #{parentIdOrTagId})</if>
+            ${params.tagDataScope}
+        </where>
+    </select>
+
+    <select id="selectSysTagInfoById" parameterType="Long" resultMap="SysTagInfoResult">
+        <include refid="selectSysTagInfoVo"/>
+        where sti.id = #{id}
+    </select>
+
+    <insert id="insertSysTagInfo" parameterType="SysTagInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_tag_info
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="tagSourceType != null">tag_source_type,</if>
+            <if test="tagId != null">tag_id,</if>
+            <if test="longName != null and longName != ''">long_name,</if>
+            <if test="tagDesc != null and tagDesc != ''">tag_desc,</if>
+            <if test="parentId != null">parent_id,</if>
+            <if test="isNode != null">is_node,</if>
+            <if test="useState != null">use_state,</if>
+            <if test="sourceTagState != null">source_tag_state,</if>
+            <if test="refreshTime != null">refresh_time,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="dataType != null">data_type,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="tagSourceType != null">#{tagSourceType},</if>
+            <if test="tagId != null">#{tagId},</if>
+            <if test="longName != null and longName != ''">#{longName},</if>
+            <if test="tagDesc != null and tagDesc != ''">#{tagDesc},</if>
+            <if test="parentId != null">#{parentId},</if>
+            <if test="isNode != null">#{isNode},</if>
+            <if test="useState != null">#{useState},</if>
+            <if test="sourceTagState != null">#{sourceTagState},</if>
+            <if test="refreshTime != null">#{refreshTime},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="dataType != null">#{dataType},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysTagInfo" parameterType="SysTagInfo">
+        update sys_tag_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="tagSourceType != null">tag_source_type = #{tagSourceType},</if>
+            <if test="tagId != null">tag_id = #{tagId},</if>
+            <if test="longName != null and longName != ''">long_name = #{longName},</if>
+            <if test="tagDesc != null and tagDesc != ''">tag_desc = #{tagDesc},</if>
+            <if test="parentId != null">parent_id = #{parentId},</if>
+            <if test="isNode != null">is_node = #{isNode},</if>
+            <if test="useState != null">use_state = #{useState},</if>
+            <if test="sourceTagState != null">source_tag_state = #{sourceTagState},</if>
+            <if test="refreshTime != null">refresh_time = #{refreshTime},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="dataType != null">data_type = #{dataType},</if>
+        </trim>
+        where id = #{id}
+    </update>
+    <update id="updateUseStateByIds" parameterType="SysTagInfo">
+        update sys_tag_info
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="useState != null">use_state = #{useState},</if>
+        </trim>
+        where id in
+        <foreach item="id" collection="ids" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+    <delete id="deleteSysTagInfoById" parameterType="Long">
+        delete from sys_tag_info where id = #{id}
+    </delete>
+
+    <delete id="deleteSysTagInfoByIds" parameterType="String">
+        delete from sys_tag_info where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

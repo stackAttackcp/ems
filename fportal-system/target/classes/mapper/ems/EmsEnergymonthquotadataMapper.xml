@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsEnergymonthquotadataMapper">
+    
+    <resultMap type="EmsEnergymonthquotadata" id="EmsEnergymonthquotadataResult">
+        <result property="id"    column="id"    />
+        <result property="calctorid"    column="calctorid"    />
+        <result property="quotatype"    column="quotatype"    />
+        <result property="producttypeid"    column="producttypeid"    />
+        <result property="energyid"    column="energyid"    />
+        <result property="energyusetypeid"    column="energyusetypeid"    />
+        <result property="reportmonth"    column="reportmonth"    />
+        <result property="quotavalue"    column="quotavalue"    />
+        <result property="org1"    column="org1"    />
+        <result property="org2"    column="org2"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="energycoal"    column="energycoal"    />
+        <result property="calstate"    column="calstate"    />
+        <result property="pid"    column="pid"    />
+        <result property="eid"    column="eid"    />
+        <result property="unitid"    column="unitid"    />
+        <result property="calcmode"    column="calcmode"    />
+        <result property="calcratio"    column="calcratio"    />
+        <result property="updatetime"    column="updatetime"    />
+        <result property="ismainproduct"    column="ismainproduct"    />
+        <result property="deptName"    column="deptName"    />
+        <result property="energyname"    column="energyname"    />
+        <result property="energyusetype"    column="energyusetype"    />
+        <result property="unittype"    column="unittype"    />
+        <result property="producttype"    column="producttype"    />
+        <result property="unitName"    column="PUnitName"    />
+    </resultMap>
+
+    <sql id="selectEmsEnergymonthquotadataVo">
+        select c.id, c.calctorid, c.quotatype, c.producttypeid, c.energyid, c.energyusetypeid, c.reportmonth, c.quotavalue, c.org1, c.org2, c.quantity, c.energycoal, c.calstate, c.pid, c.eid, c.unitid, c.calcmode, c.calcratio, c.updatetime, c.ismainproduct,
+     em.dept_name as deptName,eeu.energyusetype,ee.energyname,eu.unittype,vp.ProductTypeModel as producttype,vp.UnitName AS PUnitName
+        from ems_energymonthquotadata c
+         LEFT JOIN sys_dept em on em.dept_id=c.calctorid
+        LEFT JOIN ems_energy_usetype eeu on c.energyusetypeid=eeu.id
+        LEFT JOIN ems_energy ee on c.energyid=ee.id
+        LEFT JOIN ems_energy_unit eu on c.unitid=eu.id
+        LEFT JOIN producttypeinfo p on c.producttypeid=p.producttypeid
+        LEFT JOIN v_producttypeinfo vp ON c.producttypeid = vp.producttypeid
+        </sql>
+
+    <select id="selectEmsEnergymonthquotadataList" parameterType="EmsEnergymonthquotadata" resultMap="EmsEnergymonthquotadataResult">
+        <include refid="selectEmsEnergymonthquotadataVo"/>
+        <where>
+            <if test="calctorid != null "> and c.calctorid = #{calctorid}</if>
+            <if test="producttypeid != null "> and c.producttypeid = #{producttypeid}</if>
+            <if test="energyid != null "> and c.energyid = #{energyid}</if>
+            <if test="energyids != null ">
+                and  c.energyid in
+                <foreach item="energyid" collection="energyids" open="(" separator="," close=")">
+                    #{energyid}
+                </foreach>
+            </if>
+            <if test="energyusetypeid != null "> and c.energyusetypeid = #{energyusetypeid}</if>
+            <if test="reportmonth != null "> and c.reportmonth = #{reportmonth}</if>
+            <if test="reportstart != null "> and c.reportmonth >= #{reportstart}</if>
+            <if test="reportend != null "> and #{reportend} >=c.reportmonth  </if>
+        </where>
+        ORDER BY reportmonth DESC
+    </select>
+    
+    <select id="selectEmsEnergymonthquotadataById" parameterType="Long" resultMap="EmsEnergymonthquotadataResult">
+        <include refid="selectEmsEnergymonthquotadataVo"/>
+        where c.id = #{id}
+    </select>
+
+    <insert id="insertEmsEnergymonthquotadata" parameterType="EmsEnergymonthquotadata" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_energymonthquotadata
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="calctorid != null">calctorid,</if>
+            <if test="quotatype != null">quotatype,</if>
+            <if test="producttypeid != null">producttypeid,</if>
+            <if test="energyid != null">energyid,</if>
+            <if test="energyusetypeid != null">energyusetypeid,</if>
+            <if test="reportmonth != null">reportmonth,</if>
+            <if test="quotavalue != null">quotavalue,</if>
+            <if test="org1 != null">org1,</if>
+            <if test="org2 != null">org2,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="energycoal != null">energycoal,</if>
+            <if test="calstate != null">calstate,</if>
+            <if test="pid != null">pid,</if>
+            <if test="eid != null">eid,</if>
+            <if test="unitid != null">unitid,</if>
+            <if test="calcmode != null">calcmode,</if>
+            <if test="calcratio != null">calcratio,</if>
+            <if test="updatetime != null">updatetime,</if>
+            <if test="ismainproduct != null">ismainproduct,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="calctorid != null">#{calctorid},</if>
+            <if test="quotatype != null">#{quotatype},</if>
+            <if test="producttypeid != null">#{producttypeid},</if>
+            <if test="energyid != null">#{energyid},</if>
+            <if test="energyusetypeid != null">#{energyusetypeid},</if>
+            <if test="reportmonth != null">#{reportmonth},</if>
+            <if test="quotavalue != null">#{quotavalue},</if>
+            <if test="org1 != null">#{org1},</if>
+            <if test="org2 != null">#{org2},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="energycoal != null">#{energycoal},</if>
+            <if test="calstate != null">#{calstate},</if>
+            <if test="pid != null">#{pid},</if>
+            <if test="eid != null">#{eid},</if>
+            <if test="unitid != null">#{unitid},</if>
+            <if test="calcmode != null">#{calcmode},</if>
+            <if test="calcratio != null">#{calcratio},</if>
+            <if test="updatetime != null">#{updatetime},</if>
+            <if test="ismainproduct != null">#{ismainproduct},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsEnergymonthquotadata" parameterType="EmsEnergymonthquotadata">
+        update ems_energymonthquotadata
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="calctorid != null">calctorid = #{calctorid},</if>
+            <if test="quotatype != null">quotatype = #{quotatype},</if>
+            <if test="producttypeid != null">producttypeid = #{producttypeid},</if>
+            <if test="energyid != null">energyid = #{energyid},</if>
+            <if test="energyusetypeid != null">energyusetypeid = #{energyusetypeid},</if>
+            <if test="reportmonth != null">reportmonth = #{reportmonth},</if>
+            <if test="quotavalue != null">quotavalue = #{quotavalue},</if>
+            <if test="org1 != null">org1 = #{org1},</if>
+            <if test="org2 != null">org2 = #{org2},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="energycoal != null">energycoal = #{energycoal},</if>
+            <if test="calstate != null">calstate = #{calstate},</if>
+            <if test="pid != null">pid = #{pid},</if>
+            <if test="eid != null">eid = #{eid},</if>
+            <if test="unitid != null">unitid = #{unitid},</if>
+            <if test="calcmode != null">calcmode = #{calcmode},</if>
+            <if test="calcratio != null">calcratio = #{calcratio},</if>
+            <if test="updatetime != null">updatetime = #{updatetime},</if>
+            <if test="ismainproduct != null">ismainproduct = #{ismainproduct},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsEnergymonthquotadataById" parameterType="Long">
+        delete from ems_energymonthquotadata where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsEnergymonthquotadataByIds" parameterType="String">
+        delete from ems_energymonthquotadata where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

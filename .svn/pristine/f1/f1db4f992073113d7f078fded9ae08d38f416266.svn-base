@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysNodeClassMapper">
+    
+    <resultMap type="SysNodeClass" id="SysNodeClassResult">
+        <result property="id"    column="id"    />
+        <result property="nodeClassId"    column="node_class_id"    />
+        <result property="nodeClass"    column="node_class"    />
+        <result property="orderNum"    column="order_num"    />
+        <result property="inUse"    column="in_use"    />
+        <result property="remark"    column="remark"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSysNodeClassVo">
+        select id, node_class_id, node_class, order_num, in_use, remark, del_flag, create_by, create_time, update_by, update_time from sys_node_class
+    </sql>
+
+    <select id="selectSysNodeClassList" parameterType="SysNodeClass" resultMap="SysNodeClassResult">
+        <include refid="selectSysNodeClassVo"/>
+        <where>  
+            <if test="nodeClassId != null "> and node_class_id = #{nodeClassId}</if>
+            <if test="nodeClass != null  and nodeClass != ''"> and node_class = #{nodeClass}</if>
+            <if test="inUse != null  and inUse != ''"> and in_use = #{inUse}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysNodeClassById" parameterType="Long" resultMap="SysNodeClassResult">
+        <include refid="selectSysNodeClassVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSysNodeClass" parameterType="SysNodeClass" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_node_class
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="nodeClassId != null">node_class_id,</if>
+            <if test="nodeClass != null and nodeClass != ''">node_class,</if>
+            <if test="orderNum != null">order_num,</if>
+            <if test="inUse != null">in_use,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="nodeClassId != null">#{nodeClassId},</if>
+            <if test="nodeClass != null and nodeClass != ''">#{nodeClass},</if>
+            <if test="orderNum != null">#{orderNum},</if>
+            <if test="inUse != null">#{inUse},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysNodeClass" parameterType="SysNodeClass">
+        update sys_node_class
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nodeClassId != null">node_class_id = #{nodeClassId},</if>
+            <if test="nodeClass != null and nodeClass != ''">node_class = #{nodeClass},</if>
+            <if test="orderNum != null">order_num = #{orderNum},</if>
+            <if test="inUse != null">in_use = #{inUse},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSysNodeClassById" parameterType="Long">
+        delete from sys_node_class where id = #{id}
+    </delete>
+
+    <delete id="deleteSysNodeClassByIds" parameterType="String">
+        delete from sys_node_class where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

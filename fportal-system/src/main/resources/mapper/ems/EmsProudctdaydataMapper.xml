@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsProudctdaydataMapper">
+    
+    <resultMap type="EmsProudctdaydata" id="EmsProudctdaydataResult">
+        <result property="id"    column="id"    />
+        <result property="calctorId"    column="calctor_id"    />
+        <result property="reportday"    column="reportday"    />
+        <result property="producttypeId"    column="producttype_id"    />
+        <result property="starttime"    column="starttime"    />
+        <result property="endtime"    column="endtime"    />
+        <result property="totalquantity"    column="totalquantity"    />
+        <result property="goodquantity"    column="goodquantity"    />
+        <result property="islocked"    column="islocked"    />
+        <result property="lockedtime"    column="lockedtime"    />
+        <result property="isnormcalc"    column="isnormcalc"    />
+        <result property="normcalctime"    column="normcalctime"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="productName"    column="productType"    />
+        <result property="unittype"    column="unittype"    />
+
+    </resultMap>
+
+    <sql id="selectEmsProudctdaydataVo">
+        select pd.id,pd.calctor_id,pd.reportday,pd.producttype_id,pd.starttime,pd.endtime,pd.totalquantity,pd.goodquantity,pd.islocked,pd.lockedtime,pd.isnormcalc,pd.normcalctime,sd.dept_name,pt.ProductTypeModel as productType,eu.unittype from ems_proudctdaydata pd
+        left join sys_dept sd on sd.dept_id = pd.calctor_id
+        left join v_producttypeinfo pt on pt.producttypeid=pd.producttype_id
+        LEFT JOIN ems_energy_unit eu on eu.id=pt.UnitID
+    </sql>
+
+    <select id="selectEmsProudctdaydataList" parameterType="EmsProudctdaydata" resultMap="EmsProudctdaydataResult">
+        <include refid="selectEmsProudctdaydataVo"/>
+        <where>  
+            <if test="calctorId != null "> and pd.calctor_id = #{calctorId}</if>
+            <if test="reportday != null "> and pd.reportday = #{reportday}</if>
+            <if test="producttypeId != null "> and pd.producttype_id = #{producttypeId}</if>
+            <if test="starttime != null "> and pd.reportday &gt;= #{starttime}</if>
+            <if test="endtime != null "> and pd.reportday &lt;= #{endtime}</if>
+            <if test="totalquantity != null "> and pd.totalquantity = #{totalquantity}</if>
+            <if test="goodquantity != null "> and pd.goodquantity = #{goodquantity}</if>
+            <if test="islocked != null "> and pd.islocked = #{islocked}</if>
+            <if test="lockedtime != null "> and pd.lockedtime = #{lockedtime}</if>
+            <if test="isnormcalc != null "> and pd.isnormcalc = #{isnormcalc}</if>
+            <if test="normcalctime != null "> and pd.normcalctime = #{normcalctime}</if>
+        </where>
+        ORDER BY reportday DESC
+    </select>
+    
+    <select id="selectEmsProudctdaydataById" parameterType="Long" resultMap="EmsProudctdaydataResult">
+        <include refid="selectEmsProudctdaydataVo"/>
+        where pd.id = #{id}
+    </select>
+
+    <insert id="insertEmsProudctdaydata" parameterType="EmsProudctdaydata">
+        insert into ems_proudctdaydata
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="calctorId != null">calctor_id,</if>
+            <if test="reportday != null">reportday,</if>
+            <if test="producttypeId != null">producttype_id,</if>
+            <if test="starttime != null">starttime,</if>
+            <if test="endtime != null">endtime,</if>
+            <if test="totalquantity != null">totalquantity,</if>
+            <if test="goodquantity != null">goodquantity,</if>
+            <if test="islocked != null">islocked,</if>
+            <if test="lockedtime != null">lockedtime,</if>
+            <if test="isnormcalc != null">isnormcalc,</if>
+            <if test="normcalctime != null">normcalctime,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="calctorId != null">#{calctorId},</if>
+            <if test="reportday != null">#{reportday},</if>
+            <if test="producttypeId != null">#{producttypeId},</if>
+            <if test="starttime != null">#{starttime},</if>
+            <if test="endtime != null">#{endtime},</if>
+            <if test="totalquantity != null">#{totalquantity},</if>
+            <if test="goodquantity != null">#{goodquantity},</if>
+            <if test="islocked != null">#{islocked},</if>
+            <if test="lockedtime != null">#{lockedtime},</if>
+            <if test="isnormcalc != null">#{isnormcalc},</if>
+            <if test="normcalctime != null">#{normcalctime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsProudctdaydata" parameterType="EmsProudctdaydata">
+        update ems_proudctdaydata
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="calctorId != null">calctor_id = #{calctorId},</if>
+            <if test="reportday != null">reportday = #{reportday},</if>
+            <if test="producttypeId != null">producttype_id = #{producttypeId},</if>
+            <if test="starttime != null">starttime = #{starttime},</if>
+            <if test="endtime != null">endtime = #{endtime},</if>
+            <if test="totalquantity != null">totalquantity = #{totalquantity},</if>
+            <if test="goodquantity != null">goodquantity = #{goodquantity},</if>
+            <if test="islocked != null">islocked = #{islocked},</if>
+            <if test="lockedtime != null">lockedtime = #{lockedtime},</if>
+            <if test="isnormcalc != null">isnormcalc = #{isnormcalc},</if>
+            <if test="normcalctime != null">normcalctime = #{normcalctime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsProudctdaydataById" parameterType="Long">
+        delete from ems_proudctdaydata where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsProudctdaydataByIds" parameterType="String">
+        delete from ems_proudctdaydata where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsCalctorenergyformuladayhistoryMapper">
+    
+    <resultMap type="EmsCalctorenergyformuladayhistory" id="EmsCalctorenergyformuladayhistoryResult">
+        <result property="id"    column="id"    />
+        <result property="calctorId"    column="calctor_id"    />
+        <result property="energyId"    column="energy_id"    />
+        <result property="energyUsetypeId"    column="energy_usetype_id"    />
+        <result property="formulaState"    column="formula_state"    />
+        <result property="calciOrder"    column="calcI_order"    />
+        <result property="remark"    column="remark"    />
+        <result property="modifyUserName"    column="modify_user_name"    />
+        <result property="modifyTime"    column="modify_time"    />
+        <result property="productId"    column="product_id"    />
+        <result property="reportday"    column="reportday"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="energyname"    column="energyname"    />
+        <result property="energyusetype"    column="energyusetype"    />
+        <result property="productName"    column="productType"    />
+    </resultMap>
+
+    <sql id="selectEmsCalctorenergyformuladayhistoryVo">
+        select cf.id, cf.calctor_id, cf.energy_id, cf.energy_usetype_id, cf.formula_state, cf.calcI_order, cf.remark, cf.modify_user_name, cf.modify_time, cf.product_id,cf.reportday, sd.dept_name,ee.energyname,eu.energyusetype,pt.ProductTypeModel as productType from ems_calctorenergyformuladayhistory cf
+        left join sys_dept sd on sd.dept_id = cf.calctor_id left join ems_energy ee on ee.id=cf.energy_id left join ems_energy_usetype eu on eu.id=cf.energy_usetype_id left join v_producttypeinfo pt on pt.producttypeid=cf.product_id
+    </sql>
+
+    <select id="selectEmsCalctorenergyformuladayhistoryList" parameterType="EmsCalctorenergyformuladayhistory" resultMap="EmsCalctorenergyformuladayhistoryResult">
+        <include refid="selectEmsCalctorenergyformuladayhistoryVo"/>
+        <where>  
+            <if test="calctorId != null "> and cf.calctor_id = #{calctorId}</if>
+            <if test="energyId != null "> and cf.energy_id = #{energyId}</if>
+            <if test="energyUsetypeId != null "> and cf.energy_usetype_id = #{energyUsetypeId}</if>
+            <if test="formulaState != null "> and cf.formula_state = #{formulaState}</if>
+            <if test="calciOrder != null "> and cf.calcI_order = #{calciOrder}</if>
+            <if test="modifyUserName != null  and modifyUserName != ''"> and cf.modify_user_name like concat('%', #{modifyUserName}, '%')</if>
+            <if test="modifyTime != null "> and cf.modify_time = #{modifyTime}</if>
+            <if test="productId != null "> and cf.product_id = #{productId}</if>
+            <if test="reportday != null "> and cf.reportday = #{reportday}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsCalctorenergyformuladayhistoryById" parameterType="Long" resultMap="EmsCalctorenergyformuladayhistoryResult">
+        <include refid="selectEmsCalctorenergyformuladayhistoryVo"/>
+        where cf.id = #{id}
+    </select>
+
+    <insert id="insertEmsCalctorenergyformuladayhistory" parameterType="EmsCalctorenergyformuladayhistory" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_calctorenergyformuladayhistory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="calctorId != null">calctor_id,</if>
+            <if test="energyId != null">energy_id,</if>
+            <if test="energyUsetypeId != null">energy_usetype_id,</if>
+            <if test="formulaState != null">formula_state,</if>
+            <if test="calciOrder != null">calcI_order,</if>
+            <if test="remark != null">remark,</if>
+            <if test="modifyUserName != null">modify_user_name,</if>
+            <if test="modifyTime != null">modify_time,</if>
+            <if test="productId != null">product_id,</if>
+            <if test="reportday != null">reportday,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="calctorId != null">#{calctorId},</if>
+            <if test="energyId != null">#{energyId},</if>
+            <if test="energyUsetypeId != null">#{energyUsetypeId},</if>
+            <if test="formulaState != null">#{formulaState},</if>
+            <if test="calciOrder != null">#{calciOrder},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="modifyUserName != null">#{modifyUserName},</if>
+            <if test="modifyTime != null">#{modifyTime},</if>
+            <if test="productId != null">#{productId},</if>
+            <if test="reportday != null">#{reportday},</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsCalctorenergyformuladayhistory" parameterType="EmsCalctorenergyformuladayhistory">
+        update ems_calctorenergyformuladayhistory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="calctorId != null">calctor_id = #{calctorId},</if>
+            <if test="energyId != null">energy_id = #{energyId},</if>
+            <if test="energyUsetypeId != null">energy_usetype_id = #{energyUsetypeId},</if>
+            <if test="formulaState != null">formula_state = #{formulaState},</if>
+            <if test="calciOrder != null">calcI_order = #{calciOrder},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="modifyUserName != null">modify_user_name = #{modifyUserName},</if>
+            <if test="modifyTime != null">modify_time = #{modifyTime},</if>
+            <if test="productId != null">product_id = #{productId},</if>
+            <if test="reportday != null">reportday = #{reportday},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsCalctorenergyformuladayhistoryById" parameterType="Long">
+        delete from ems_calctorenergyformuladayhistory where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsCalctorenergyformuladayhistoryByIds" parameterType="String">
+        delete from ems_calctorenergyformuladayhistory where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

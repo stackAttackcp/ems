@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.WxMiniProgramUserMapper">
+    
+    <resultMap type="WxMiniProgramUser" id="WxMiniProgramUserResult">
+        <result property="id"    column="id"    />
+        <result property="miniProgramId"    column="mini_program_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="userOpenId"    column="user_open_id"    />
+        <result property="userUnionId"    column="user_union_id"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectWxMiniProgramUserVo">
+        select id, mini_program_id, user_id, user_open_id, user_union_id, create_by, create_time, update_by, update_time from wx_mini_program_user
+    </sql>
+
+    <select id="selectWxMiniProgramUserList" parameterType="WxMiniProgramUser" resultMap="WxMiniProgramUserResult">
+        <include refid="selectWxMiniProgramUserVo"/>
+        <where>  
+            <if test="miniProgramId != null "> and mini_program_id = #{miniProgramId}</if>
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="userOpenId != null  and userOpenId != ''"> and user_open_id = #{userOpenId}</if>
+            <if test="userUnionId != null  and userUnionId != ''"> and user_union_id = #{userUnionId}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxMiniProgramUserById" parameterType="Long" resultMap="WxMiniProgramUserResult">
+        <include refid="selectWxMiniProgramUserVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertWxMiniProgramUser" parameterType="WxMiniProgramUser" useGeneratedKeys="true" keyProperty="id">
+        insert into wx_mini_program_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="miniProgramId != null">mini_program_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="userOpenId != null">user_open_id,</if>
+            <if test="userUnionId != null">user_union_id,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="miniProgramId != null">#{miniProgramId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="userOpenId != null">#{userOpenId},</if>
+            <if test="userUnionId != null">#{userUnionId},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxMiniProgramUser" parameterType="WxMiniProgramUser">
+        update wx_mini_program_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="miniProgramId != null">mini_program_id = #{miniProgramId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="userOpenId != null">user_open_id = #{userOpenId},</if>
+            <if test="userUnionId != null">user_union_id = #{userUnionId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWxMiniProgramUserById" parameterType="Long">
+        delete from wx_mini_program_user where id = #{id}
+    </delete>
+
+    <delete id="deleteWxMiniProgramUserByIds" parameterType="String">
+        delete from wx_mini_program_user where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.SysNodeTypeMapper">
+
+    <resultMap type="SysNodeType" id="SysNodeTypeResult">
+        <result property="nodeTypeId"    column="node_type_id"    />
+        <result property="nodeClassId"    column="node_class_id"    />
+        <result property="nodeType"    column="node_type"    />
+        <result property="orderNum"    column="order_num"    />
+        <result property="status"    column="status"    />
+        <result property="remark"    column="remark"    />
+        <result property="icon"    column="icon"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="orgTreeShow"    column="org_tree_show"    />
+        <result property="nodeClass"    column="node_class"    />
+    </resultMap>
+
+    <sql id="selectSysNodeTypeVo">
+--         select node_type_id, node_class_id, node_type, order_num, status, remark, del_flag, create_by, create_time, update_by, update_time, org_tree_show from sys_node_type
+           select nt.node_type_id, nt.node_class_id, nt.node_type, nt.order_num, nt.status, nt.remark,nt.icon, nt.del_flag, nt.create_by, nt.create_time, nt.update_by, nt.update_time, nt.org_tree_show,nc.node_class from sys_node_type nt
+				LEFT JOIN sys_node_class nc on nt.node_class_id=nc.node_class_id
+    </sql>
+
+    <select id="selectSysNodeTypeList" parameterType="SysNodeType" resultMap="SysNodeTypeResult">
+        <include refid="selectSysNodeTypeVo"/>
+        <where>
+            <if test="nodeClassId != null "> and nt.node_class_id = #{nodeClassId}</if>
+            <if test="nodeType != null  and nodeType != ''"> and  nt.node_type = #{nodeType}</if>
+            <if test="orderNum != null "> and  nt.order_num = #{orderNum}</if>
+            <if test="status != null  and status != ''"> and  nt.status = #{status}</if>
+            <if test="orgTreeShow != null  and orgTreeShow != ''"> and org_tree_show = #{orgTreeShow}</if>
+            <if test="nodeClassIdNotIn != null"> and nt.node_class_id not in
+            <foreach item="notnodeClassId" collection="nodeClassIdNotIn" open="(" separator="," close=")">
+                #{notnodeClassId}
+            </foreach></if>
+        </where>
+    </select>
+
+    <select id="selectSysNodeTypeByNodeTypeId" parameterType="Long" resultMap="SysNodeTypeResult">
+        <include refid="selectSysNodeTypeVo"/>
+        where nt.node_type_id = #{nodeTypeId}
+    </select>
+    <select id="selectSysNodeTypeListByNodeClassId" parameterType="Long" resultMap="SysNodeTypeResult">
+        <include refid="selectSysNodeTypeVo"/>
+        where nt.node_class_id = #{nodeClassId}
+    </select>
+    <insert id="insertSysNodeType" parameterType="SysNodeType" useGeneratedKeys="true" keyProperty="nodeTypeId">
+        insert into sys_node_type
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="nodeClassId != null">node_class_id,</if>
+            <if test="nodeType != null and nodeType != ''">node_type,</if>
+            <if test="orderNum != null">order_num,</if>
+            <if test="status != null">status,</if>
+            <if test="remark != null">remark,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="orgTreeShow != null">org_tree_show,</if>
+            <if test="icon != null">icon,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="nodeClassId != null">#{nodeClassId},</if>
+            <if test="nodeType != null and nodeType != ''">#{nodeType},</if>
+            <if test="orderNum != null">#{orderNum},</if>
+            <if test="status != null">#{status},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="orgTreeShow != null">#{orgTreeShow},</if>
+            <if test="icon != null">#{icon},</if>
+        </trim>
+    </insert>
+
+    <update id="updateSysNodeType" parameterType="SysNodeType">
+        update sys_node_type
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nodeClassId != null">node_class_id = #{nodeClassId},</if>
+            <if test="nodeType != null and nodeType != ''">node_type = #{nodeType},</if>
+            <if test="orderNum != null">order_num = #{orderNum},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="orgTreeShow != null">org_tree_show = #{orgTreeShow},</if>
+            <if test="icon != null">icon = #{icon},</if>
+        </trim>
+        where node_type_id = #{nodeTypeId}
+    </update>
+
+    <delete id="deleteSysNodeTypeByNodeTypeId" parameterType="Long">
+        delete from sys_node_type where node_type_id = #{nodeTypeId}
+    </delete>
+
+    <delete id="deleteSysNodeTypeByNodeTypeIds" parameterType="String">
+        delete from sys_node_type where node_type_id in
+        <foreach item="nodeTypeId" collection="array" open="(" separator="," close=")">
+            #{nodeTypeId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fportal.system.mapper.EmsCalctorenergyformulasMapper">
+    
+    <resultMap type="EmsCalctorenergyformulas" id="EmsCalctorenergyformulasResult">
+        <result property="id"    column="id"    />
+        <result property="calctorId"    column="calctor_id"    />
+        <result property="energyId"    column="energy_id"    />
+        <result property="energyUsetypeId"    column="energy_usetype_id"    />
+        <result property="formulaState"    column="formula_state"    />
+        <result property="calciOrder"    column="calcI_order"    />
+        <result property="remark"    column="remark"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="productId"    column="product_id"    />
+        <result property="deptName"    column="dept_name"    />
+        <result property="energyname"    column="energyname"    />
+        <result property="energyusetype"    column="energyusetype"    />
+        <result property="productName"    column="productType"    />
+    </resultMap>
+
+    <sql id="selectEmsCalctorenergyformulasVo">
+        select cf.id, cf.calctor_id, cf.energy_id, cf.energy_usetype_id, cf.formula_state, cf.calcI_order, cf.remark, cf.product_id, sd.dept_name,ee.energyname,eu.energyusetype,pt.ProductTypeModel as productType from ems_calctorenergyformulas cf
+        left join sys_dept sd on sd.dept_id = cf.calctor_id left join ems_energy ee on ee.id=cf.energy_id left join ems_energy_usetype eu on eu.id=cf.energy_usetype_id left join v_producttypeinfo pt on pt.producttypeid=cf.product_id
+    </sql>
+
+    <select id="selectEmsCalctorenergyformulasList" parameterType="EmsCalctorenergyformulas" resultMap="EmsCalctorenergyformulasResult">
+        <include refid="selectEmsCalctorenergyformulasVo"/>
+        <where>  
+            <if test="calctorId != null "> and cf.calctor_id = #{calctorId}</if>
+            <if test="energyId != null "> and cf.energy_id = #{energyId}</if>
+            <if test="energyUsetypeId != null "> and cf.energy_usetype_id = #{energyUsetypeId}</if>
+            <if test="formulaState != null "> and cf.formula_state = #{formulaState}</if>
+            <if test="calciOrder != null "> and cf.calcI_order = #{calciOrder}</if>
+            <if test="productId != null "> and cf.product_id = #{productId}</if>
+        </where>
+    </select>
+    
+    <select id="selectEmsCalctorenergyformulasById" parameterType="Long" resultMap="EmsCalctorenergyformulasResult">
+        <include refid="selectEmsCalctorenergyformulasVo"/>
+        where cf.id = #{id}
+    </select>
+
+    <insert id="insertEmsCalctorenergyformulas" parameterType="EmsCalctorenergyformulas" useGeneratedKeys="true" keyProperty="id">
+        insert into ems_calctorenergyformulas
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="calctorId != null">calctor_id,</if>
+            <if test="energyId != null">energy_id,</if>
+            <if test="energyUsetypeId != null">energy_usetype_id,</if>
+            <if test="formulaState != null">formula_state,</if>
+            <if test="calciOrder != null">calcI_order,</if>
+            <if test="remark != null">remark,</if>
+            <if test="productId != null">product_id,</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="calctorId != null">#{calctorId},</if>
+            <if test="energyId != null">#{energyId},</if>
+            <if test="energyUsetypeId != null">#{energyUsetypeId},</if>
+            <if test="formulaState != null">#{formulaState},</if>
+            <if test="calciOrder != null">#{calciOrder},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="productId != null">#{productId},</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+    </insert>
+
+    <update id="updateEmsCalctorenergyformulas" parameterType="EmsCalctorenergyformulas">
+        update ems_calctorenergyformulas
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="calctorId != null">calctor_id = #{calctorId},</if>
+            <if test="energyId != null">energy_id = #{energyId},</if>
+            <if test="energyUsetypeId != null">energy_usetype_id = #{energyUsetypeId},</if>
+            <if test="formulaState != null">formula_state = #{formulaState},</if>
+            <if test="calciOrder != null">calcI_order = #{calciOrder},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="productId != null">product_id = #{productId},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteEmsCalctorenergyformulasById" parameterType="Long">
+        delete from ems_calctorenergyformulas where id = #{id}
+    </delete>
+
+    <delete id="deleteEmsCalctorenergyformulasByIds" parameterType="String">
+        delete from ems_calctorenergyformulas where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
